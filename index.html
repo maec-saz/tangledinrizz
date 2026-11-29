@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion');try{if(sessionStorage.getItem('tir-curtain')!=='1'){sessionStorage.setItem('tir-curtain','1');document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},3500)}}catch(e){}setTimeout(function(){if(!document.querySelector('.hero.on'))document.documentElement.classList.remove('motion')},3000)}</script>
 <style>
-/* Layout: alternating "velvet" (dark wine) and "paper" (cream) bands, like the feed's moody/airy rhythm; cinematic photo-led hero with velvet-curtain light. */
+/* Layout: alternating "velvet" (dark wine) and "paper" (cream) bands, like the feed's moody/airy rhythm; cinematic photo-led hero with candlelight bokeh. */
 :root{
   --ink:#1C1012;       /* wine-black, deepest ground */
   --velvet:#4A1320;    /* brand wine, primary dark band */
@@ -104,19 +104,20 @@ em{font-style:normal}
   .menu-btn{display:inline-flex}
 }
 
-/* hero — cinematic: velvet-curtain light, drifting backdrop, arched product photography */
+/* hero — cinematic: candlelight bokeh, drifting backdrop, arched product photography */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--ink);min-height:min(100svh - 68px,920px);display:grid;align-items:center}
 .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .hero-bg .bd{position:absolute;inset:-8%;background:url(assets/img/burgundy-set.jpg) center/cover no-repeat;filter:blur(28px) saturate(1.15) brightness(.42);transform:scale(1.08);animation:drift 38s ease-in-out infinite alternate}
 .hero-bg .tint{position:absolute;inset:0;background:radial-gradient(110% 80% at 72% 42%, rgba(122,34,54,.55) 0%, rgba(74,19,32,.72) 38%, rgba(28,16,18,.96) 80%)}
-.hero-bg .curtain{position:absolute;inset:-4% -10%;opacity:.5;mix-blend-mode:soft-light;background:repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 3.5%, rgba(255,220,210,.12) 6%, rgba(0,0,0,.5) 9.5%);animation:sway 16s ease-in-out infinite alternate;transform-origin:50% 0}
 .hero-bg .glow{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(40px);opacity:.55;mix-blend-mode:screen}
 .hero-bg .g1{left:48%;top:-14%;background:radial-gradient(circle, rgba(201,161,91,.42), transparent 62%);animation:float1 22s ease-in-out infinite alternate}
 .hero-bg .g2{left:-12%;bottom:-24%;background:radial-gradient(circle, rgba(232,189,180,.22), transparent 60%);animation:float2 28s ease-in-out infinite alternate}
 .hero-bg .grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-bg .vig{position:absolute;inset:0;background:linear-gradient(180deg, rgba(28,16,18,.55), transparent 22%, transparent 70%, var(--ink))}
+.hero-bg .bokeh{position:absolute;inset:0}
+.hero-bg .bokeh i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:bob var(--t,18s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes bob{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(var(--dx,10px),var(--dy,-24px),0)}}
 @keyframes drift{0%{transform:scale(1.08) translate3d(-2%,-1%,0)}100%{transform:scale(1.18) translate3d(2%,1.5%,0)}}
-@keyframes sway{0%{transform:skewX(-2deg) translateX(-1.5%)}100%{transform:skewX(2deg) translateX(1.5%)}}
 @keyframes float1{to{transform:translate3d(-14vw,10vh,0) scale(1.15)}}
 @keyframes float2{to{transform:translate3d(12vw,-8vh,0) scale(.9)}}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(2rem,5vw,4.5rem);padding-block:clamp(2.5rem,5vw,4rem) clamp(3rem,6vw,4.5rem);width:100%}
@@ -372,6 +373,8 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
 .top{transition:background .5s ease, border-color .5s ease, backdrop-filter .5s ease}
 .top.clear{background:linear-gradient(180deg, rgba(28,16,18,.55), rgba(28,16,18,0));border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .top.clear .nav{background:transparent}
+.top .brand{transition:opacity .5s ease, visibility .5s}
+.top.clear .brand{opacity:0;visibility:hidden}
 @media (max-width:900px){.top.clear .nav.open{background:var(--ink)}}
 .nav a{font:500 .74rem/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;position:relative}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -416,8 +419,9 @@ h2{font-weight:400;letter-spacing:-.02em}
 /* opening curtain (first visit per session, motion allowed) */
 .curtain-intro{display:none}
 .intro .curtain-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none}
-.curtain-intro::before,.curtain-intro::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#3a0f19 0 22px,#4A1320 34px,#2c0b13 48px);transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
-.curtain-intro::before{left:0}.curtain-intro::after{right:0}
+.curtain-intro::before,.curtain-intro::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(120% 80% at 100% 50%,#5a1828,#2a0b12 75%);transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
+.curtain-intro::before{left:0}.curtain-intro::after{right:0;transform:scaleX(-1)}
+.curtain-intro.open::after{transform:translateX(101%) scaleX(-1)!important}
 .curtain-intro .mark{position:relative;z-index:1;display:grid;justify-items:center;gap:.6rem;transition:opacity .5s ease}
 .curtain-intro svg{width:120px;height:120px}
 .curtain-intro.open::before{transform:translateX(-101%)}.curtain-intro.open::after{transform:translateX(101%)}
@@ -445,14 +449,21 @@ h2{font-weight:400;letter-spacing:-.02em}
   /* hero: tighter, facts in one row, photo composition smaller; ambient motion off to save battery */
   .hero .wrap{gap:1.4rem;padding-block:2rem 2.4rem}
   .hero-copy{gap:1.1rem}
-  .hero-logo svg,.hero-logo::after{width:120px}
+  .hero-copy{justify-items:center;text-align:center}
+  .hero .eyebrow{letter-spacing:.16em;gap:.6rem}
+  .hero .eyebrow::before{width:1.2rem}
+  .hero .eyebrow::after{content:"";width:1.2rem;height:1px;background:currentColor;opacity:.6}
+  .hero-logo svg{width:150px}
+  .hero-logo::after{width:150px;margin-inline:auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .hero-cta,.hero-facts{width:100%}
+  .hero-facts{justify-items:center}
   .hero .lede{font-size:1.02rem}
   .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
   .hero-cta .btn{justify-content:center;padding-inline:.5rem;font-size:.86rem;white-space:nowrap;min-height:48px}
   .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;padding-top:1rem}
   .hero-facts b{font-size:1.15rem}
   .hero-facts span{font-size:.62rem}
-  .hero-bg .bd,.hero-bg .curtain,.hero-bg .glow{animation:none}
+  .hero-bg .bd,.hero-bg .glow,.hero-bg .bokeh i{animation:none}
   .hero-bg .bd{filter:blur(18px) brightness(.4)}
   .hero-bg .glow{display:none}
   .stage{max-width:300px;width:84%}
@@ -563,7 +574,7 @@ h2{font-weight:400;letter-spacing:-.02em}
 <main id="top">
 <section class="hero" aria-label="Introduction">
   <div class="hero-bg" aria-hidden="true">
-    <div class="bd"></div><div class="tint"></div><div class="curtain"></div>
+    <div class="bd"></div><div class="tint"></div><div class="bokeh" id="bokeh"></div>
     <div class="glow g1"></div><div class="glow g2"></div>
     <div class="grain"></div><div class="vig"></div>
   </div>
@@ -1223,6 +1234,21 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawBouquet
     layers.forEach(l=>{ const d=+l.dataset.depth; l.style.transform=`translate3d(${cx*d*-26}px,${cy*d*-20 - sy*d*.12}px,0)`; });
     if(Math.abs(mx-cx)>.001||Math.abs(my-cy)>.001) tick(); }
 })();
+/* ============ candlelight bokeh behind the hero ============ */
+(function bokeh(){
+  const host=document.getElementById("bokeh"); if(!host) return;
+  const small=matchMedia("(max-width: 600px)").matches; let s=7; const r=()=>{ s=(s*16807)%2147483647; return s/2147483647; };
+  const n=small?18:34, frag=document.createDocumentFragment();
+  for(let i=0;i<n;i++){
+    const z=8+r()*70, gold=r()>.4, e=document.createElement("i");
+    e.style.cssText=`left:${r()*100}%;top:${r()*100}%;width:${z}px;height:${z}px;opacity:${(.35+r()*.6).toFixed(2)};filter:blur(${z>40?4:1}px);`+
+      `background:radial-gradient(circle,${gold?"rgba(226,198,143,.55)":"rgba(232,189,180,.45)"} 0%,${gold?"rgba(201,161,91,.18)":"rgba(232,189,180,.12)"} 55%,transparent 72%);`+
+      `--t:${(14+r()*16).toFixed(1)}s;--dl:${(-r()*20).toFixed(1)}s;--dx:${((r()-.5)*40).toFixed(0)}px;--dy:${(-10-r()*40).toFixed(0)}px`;
+    frag.appendChild(e);
+  }
+  host.appendChild(frag);
+})();
+
 /* ============ premium: header state + opening curtain ============ */
 (function lux(){
   const top=document.querySelector(".top"); const onScroll=()=>top.classList.toggle("clear", scrollY<30);
