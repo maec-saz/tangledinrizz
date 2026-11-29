@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="Tangled in Rizz">
+  <defs><style>@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&amp;family=Pinyon+Script&amp;display=swap');</style></defs>
+  <g transform="translate(10 10) scale(0.5833)">
+    <circle cx="120" cy="120" r="118" fill="#5A1726"/>
+    <circle cx="120" cy="120" r="104" fill="none" stroke="#C9A15B" stroke-width="5"/>
+    <g transform="translate(120 122) scale(0.86) translate(-100 -110)" fill="none" stroke="#F3E9DC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 196 C52 190 84 178 100 158 C66 132 30 104 34 70 C38 36 84 26 100 62 C116 26 162 36 166 70 C170 104 134 132 100 158 C94 166 92 178 102 182 C114 186 120 170 108 166 C98 163 126 186 178 196"/>
+      <path stroke="#C9A15B" stroke-width="8" d="M100 98 a5 5 0 1 1 6 6 a11 11 0 1 1 -16 -14 a18 18 0 1 1 26 22"/>
+    </g>
+  </g>
+  <text x="178" y="100" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-weight="500" font-size="64" fill="#5A1726">Tangled</text>
+  <text x="430" y="104" font-family="'Pinyon Script', 'Snell Roundhand', cursive" font-size="70" fill="#C9A15B">in Rizz</text>
+</svg>

@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tangled in Rizz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Handmade crochet forever-flower bouquets, keepsakes, DIY kits, yarn and online crochet classes. Custom orders shipped across India.">
+<link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap">
+<style>
+/* Layout: alternating "velvet" (dark wine) and "paper" (cream) bands, like the feed's moody/airy rhythm; one 3D yarn moment in the hero. */
+:root{
+  --ink:#1C1012;       /* wine-black, deepest ground */
+  --velvet:#4A1320;    /* brand wine, primary dark band */
+  --wine:#7A2236;      /* lighter wine for hovers / accents on paper */
+  --blush:#E8BDB4;     /* rose-thread pink */
+  --paper:#F3E9DC;     /* ivory florist paper */
+  --paper-2:#EADCC9;   /* deeper paper for cards */
+  --moss:#24301F;      /* leaf-stitch green band */
+  --gold:#C9A15B;      /* ribbon gold */
+  --gold-soft:#E2C68F;
+  --on-dark:#F3E9DC;
+  --on-dark-2:rgba(243,233,220,.72);
+  --on-paper:#2A1719;
+  --on-paper-2:#6B5450;
+  --line-dark:rgba(243,233,220,.16);
+  --line-paper:rgba(42,23,25,.14);
+  --f-display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-script:"Pinyon Script", "Snell Roundhand", cursive;
+  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step--1:.8125rem; --step-0:1rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:2.2rem; --step-4:clamp(2.6rem,5.5vw,4.4rem); --step-5:clamp(3rem,7.5vw,6.2rem);
+  --radius:14px;
+  --wrap:1180px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ink);color:var(--on-dark);font:400 var(--step-0)/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:var(--step-4)}
+h3{font-size:var(--step-2)}
+p{margin:0}
+em{font-style:italic}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(4rem,9vw,7.5rem)}
+.band--paper{background:var(--paper);color:var(--on-paper)}
+.band--velvet{background:var(--velvet)}
+.band--moss{background:var(--moss)}
+.band--ink{background:var(--ink)}
+.eyebrow{font:500 var(--step--1)/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.band--paper .eyebrow{color:var(--wine)}
+.lede{font-size:var(--step-1);line-height:1.55;max-width:58ch;color:var(--on-dark-2)}
+.band--paper .lede{color:var(--on-paper-2)}
+.section-head{display:grid;gap:1rem;align-content:start;margin-bottom:clamp(2rem,5vw,3.5rem);max-width:760px}
+.mono{font-family:var(--f-mono)}
+.price{font:500 1rem/1 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;border:1px solid transparent;border-radius:999px;padding:.85rem 1.4rem;font:600 .95rem/1 var(--f-body);text-decoration:none;cursor:pointer;transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn--gold{background:var(--gold);color:var(--ink)}
+.btn--gold:hover{background:var(--gold-soft)}
+.btn--ghost{border-color:var(--line-dark);color:var(--on-dark);background:transparent}
+.btn--ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+.btn--wine{background:var(--velvet);color:var(--on-dark)}
+.btn--wine:hover{background:var(--wine)}
+.btn--line{border-color:var(--line-paper);color:var(--on-paper);background:transparent}
+.btn--line:hover{border-color:var(--wine);color:var(--wine)}
+.btn--sm{padding:.6rem 1rem;font-size:.85rem}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(28,16,18,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-dark)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand svg{width:40px;height:40px;flex:none}
+.wordmark{display:flex;align-items:baseline;gap:.35rem;white-space:nowrap}
+.wordmark b{font:italic 500 1.45rem/1 var(--f-display);letter-spacing:-.01em}
+.wordmark i{font:400 1.55rem/1 var(--f-script);color:var(--gold);font-style:normal}
+.nav{display:flex;gap:1.6rem;align-items:center}
+.nav a{text-decoration:none;font-size:.92rem;color:var(--on-dark-2);transition:color .2s}
+.nav a:hover{color:var(--gold-soft)}
+.cart-btn{position:relative;display:inline-flex;align-items:center;gap:.45rem;background:none;border:1px solid var(--line-dark);border-radius:999px;padding:.55rem .95rem;cursor:pointer;font-size:.88rem}
+.cart-btn:hover{border-color:var(--gold)}
+.cart-count{min-width:1.35rem;height:1.35rem;border-radius:999px;background:var(--gold);color:var(--ink);font:600 .75rem/1.35rem var(--f-mono);text-align:center;padding:0 .3rem}
+.menu-btn{display:none;background:none;border:1px solid var(--line-dark);border-radius:999px;padding:.55rem .9rem;cursor:pointer;font-size:.88rem}
+@media (max-width:900px){
+  .nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--ink);border-bottom:1px solid var(--line-dark);padding:.5rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px))}
+  .nav.open{display:flex}
+  .nav a{padding:.8rem 0;width:100%;border-bottom:1px solid var(--line-dark);font-size:1rem}
+  .menu-btn{display:inline-flex}
+  .wordmark b{font-size:1.2rem}.wordmark i{font-size:1.3rem}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 40%, #5c1828 0%, var(--velvet) 32%, var(--ink) 78%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2rem;padding-block:clamp(3rem,7vw,5.5rem)}
+.hero-copy{display:grid;gap:1.5rem;min-width:0;position:relative;z-index:2}
+.hero h1{font-size:var(--step-5);font-weight:400;line-height:.98}
+.hero h1 em{color:var(--gold-soft);font-weight:400}
+.hero .lede{max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-facts{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:.5rem;padding-top:1.4rem;border-top:1px solid var(--line-dark)}
+.hero-facts div{display:grid;gap:.25rem}
+.hero-facts b{font:500 var(--step-2)/1 var(--f-display)}
+.hero-facts span{font:400 .78rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2)}
+.stage{position:relative;aspect-ratio:1/1;max-width:100%;min-width:0}
+.stage canvas{width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:pan-y}
+.stage canvas:active{cursor:grabbing}
+.stage-fallback{position:absolute;inset:8%;border-radius:50% 50% 18px 18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.stage-fallback img{width:100%;height:100%;object-fit:cover}
+.stage-hint{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font:400 .72rem/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-2);white-space:nowrap;pointer-events:none}
+.stage-tag{position:absolute;top:10%;right:2%;background:var(--paper);color:var(--on-paper);border-radius:10px;padding:.7rem .9rem;display:grid;gap:.2rem;box-shadow:0 14px 40px rgba(0,0,0,.35);transform:rotate(3deg)}
+.stage-tag b{font:italic 500 1.05rem/1.1 var(--f-display)}
+.stage-tag span{font:400 .72rem/1 var(--f-mono);color:var(--on-paper-2)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:520px;width:100%;justify-self:center}}
+
+/* marquee */
+.ticker{background:var(--gold);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:1px solid rgba(0,0,0,.15)}
+.ticker-track{display:inline-flex;gap:2.5rem;padding:.8rem 0;animation:tick 38s linear infinite;font:italic 500 1.15rem/1 var(--f-display)}
+.ticker-track span::after{content:"✿";margin-left:2.5rem;font-style:normal;font-size:.9rem;opacity:.7}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* four ways */
+.ways{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-paper)}
+.way{padding:1.8rem 1.4rem 1.8rem 0;display:grid;gap:.8rem;align-content:start;border-right:1px solid var(--line-paper);min-width:0}
+.way + .way{padding-left:1.4rem}
+.way:last-child{border-right:0}
+.way svg{width:36px;height:36px;color:var(--wine)}
+.way h3{font-size:1.55rem}
+.way p{color:var(--on-paper-2);font-size:.95rem}
+.way a{font:500 .82rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--wine);text-decoration:none;margin-top:.4rem}
+.way a:hover{text-decoration:underline}
+@media (max-width:900px){.ways{grid-template-columns:1fr 1fr}.way:nth-child(2){border-right:0}.way:nth-child(3){padding-left:0}.way:nth-child(n+3){border-top:1px solid var(--line-paper)}}
+@media (max-width:520px){.ways{grid-template-columns:1fr}.way,.way + .way{padding-left:0;border-right:0}.way + .way{border-top:1px solid var(--line-paper)}}
+
+/* shop */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.chip{border:1px solid var(--line-dark);background:transparent;border-radius:999px;padding:.5rem 1rem;font-size:.88rem;cursor:pointer;color:var(--on-dark-2)}
+.chip[aria-pressed="true"]{background:var(--paper);color:var(--on-paper);border-color:var(--paper)}
+.chip:hover{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.6rem 1.2rem}
+.card{display:grid;gap:.8rem;align-content:start;min-width:0;perspective:900px}
+.card-media{position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:#2a171b;transform-style:preserve-3d;transition:transform .35s ease}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .card-media img{transform:scale(1.05)}
+.badge{position:absolute;top:.7rem;left:.7rem;background:rgba(28,16,18,.78);color:var(--on-dark);font:500 .68rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:.45rem .6rem;border-radius:999px}
+.card-row{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline}
+.card h3{font-size:1.25rem;font-weight:500}
+.card p{font-size:.9rem;color:var(--on-dark-2)}
+.card .btn{justify-self:start}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:1.4rem .8rem}.card p{display:none}.card h3{font-size:1.05rem}.card-row{flex-direction:column;gap:.35rem}}
+.note{font-size:.85rem;color:var(--on-dark-2);margin-top:2rem}
+
+/* kits */
+.kits-layout{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.kits-layout>*{min-width:0}
+.kit-hero{position:sticky;top:96px;display:grid;gap:1rem}
+.kit-hero img{border-radius:var(--radius);aspect-ratio:1/1;object-fit:cover;width:100%}
+.inside{display:flex;flex-wrap:wrap;gap:.4rem}
+.inside span{font:400 .78rem/1 var(--f-mono);border:1px solid var(--line-paper);border-radius:999px;padding:.45rem .65rem;color:var(--on-paper-2)}
+.kit-list{display:grid;gap:1rem}
+.kit{display:grid;grid-template-columns:1fr auto;gap:.4rem 1.2rem;padding:1.3rem 1.4rem;background:var(--paper-2);border-radius:var(--radius);align-items:center}
+.kit h3{font-size:1.4rem}
+.kit p{grid-column:1/2;color:var(--on-paper-2);font-size:.93rem}
+.kit .meta{grid-column:1/2;display:flex;flex-wrap:wrap;gap:.9rem;font:400 .76rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--wine)}
+.kit .side{grid-column:2/3;grid-row:1/4;display:grid;gap:.6rem;justify-items:end}
+.materials{margin-top:clamp(3rem,6vw,4.5rem);display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.materials>*{min-width:0}
+.materials img{border-radius:var(--radius);aspect-ratio:3/2;object-fit:cover;width:100%}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:.75rem .6rem;border-bottom:1px solid var(--line-paper);vertical-align:middle}
+th{font:500 .72rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-paper-2)}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td .add-mini{background:none;border:1px solid var(--line-paper);border-radius:999px;width:2rem;height:2rem;cursor:pointer;color:var(--wine);font-size:1.1rem;line-height:1}
+td .add-mini:hover{border-color:var(--wine);background:var(--wine);color:var(--paper)}
+@media (max-width:900px){.kits-layout,.materials{grid-template-columns:1fr}.kit-hero{position:static}}
+@media (max-width:520px){.kit{grid-template-columns:1fr}.kit .side{grid-column:1;grid-row:auto;justify-items:start;grid-auto-flow:column;align-items:center;justify-content:space-between}}
+
+/* learn */
+.learn-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.learn-top>*{min-width:0}
+.learn-top img{border-radius:var(--radius);aspect-ratio:3/2;object-fit:cover;width:100%}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.course{display:grid;gap:1rem;align-content:start;padding:1.6rem;border:1px solid var(--line-dark);border-radius:var(--radius);min-width:0;background:rgba(0,0,0,.12)}
+.course.featured{background:var(--paper);color:var(--on-paper);border-color:var(--paper)}
+.course .level{font:500 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.course.featured .level{color:var(--wine)}
+.course h3{font-size:1.75rem}
+.course p{color:var(--on-dark-2);font-size:.95rem}
+.course.featured p{color:var(--on-paper-2)}
+.course ul{margin:0;padding:0;list-style:none;display:grid;gap:.5rem;font-size:.92rem}
+.course li{display:flex;gap:.6rem}
+.course li::before{content:"";flex:none;width:.5rem;height:.5rem;margin-top:.5rem;border-radius:50%;background:var(--gold)}
+.course.featured li::before{background:var(--wine)}
+.course-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid var(--line-dark);margin-top:auto}
+.course.featured .course-foot{border-color:var(--line-paper)}
+.course-foot .price{font-size:1.3rem}
+.curriculum{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;grid-template-columns:1fr 2fr;gap:clamp(2rem,5vw,4rem)}
+.curriculum>*{min-width:0}
+details{border-bottom:1px solid var(--line-dark)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font:500 1.15rem/1.3 var(--f-display)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--gold)}
+details[open] summary::after{content:"–"}
+summary .mono{font-size:.75rem;color:var(--on-dark-2);letter-spacing:.08em;margin-left:auto;padding-top:.3rem}
+details p{padding:0 0 1.1rem;color:var(--on-dark-2);max-width:62ch}
+@media (max-width:900px){.learn-top,.curriculum{grid-template-columns:1fr}.course-grid{grid-template-columns:1fr}}
+
+/* custom */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:clamp(3rem,6vw,4.5rem);counter-reset:s}
+.step{display:grid;gap:.5rem;padding-top:1.1rem;border-top:1px solid var(--gold);min-width:0}
+.step::before{counter-increment:s;content:"Step " counter(s);font:500 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.step h3{font-size:1.3rem}
+.step p{font-size:.92rem;color:var(--on-dark-2)}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:calc(var(--radius) + 6px);overflow:hidden;background:var(--paper);color:var(--on-paper)}
+.builder>*{min-width:0}
+.builder-view{position:relative;background:radial-gradient(circle at 50% 35%, #f9f2e8, #e7d6bf);display:grid;place-items:center;padding:1.5rem;min-height:420px}
+.builder-view canvas{width:100%;max-width:440px;aspect-ratio:1/1.1;height:auto}
+.builder-view .total{position:absolute;left:1.2rem;bottom:1.2rem;background:var(--velvet);color:var(--on-dark);border-radius:12px;padding:.8rem 1rem;display:grid;gap:.25rem}
+.builder-view .total span{font:400 .7rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2)}
+.builder-view .total b{font:500 1.6rem/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.builder-form{padding:clamp(1.4rem,3vw,2.2rem);display:grid;gap:1.4rem;align-content:start}
+.builder-form h3{font-size:1.8rem}
+.flower-rows{display:grid;gap:.5rem}
+.frow{display:grid;grid-template-columns:auto 1fr auto auto;gap:.8rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line-paper)}
+.frow .sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.frow .nm{display:grid;line-height:1.2}
+.frow .nm small{font:400 .74rem/1.2 var(--f-mono);color:var(--on-paper-2)}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line-paper);border-radius:999px}
+.stepper button{width:2rem;height:2rem;border:0;background:none;cursor:pointer;font-size:1.05rem;color:var(--wine);border-radius:999px}
+.stepper button:hover{background:var(--paper-2)}
+.stepper output{min-width:1.6rem;text-align:center;font:500 .9rem/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.frow .lt{font:400 .85rem/1 var(--f-mono);font-variant-numeric:tabular-nums;min-width:4.2rem;text-align:right}
+.opt-group{display:grid;gap:.6rem}
+.opt-group>span{font:500 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-paper-2)}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line-paper);border-radius:999px;padding:.45rem .8rem .45rem .5rem;cursor:pointer;font-size:.88rem;background:transparent;color:var(--on-paper)}
+.opt i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.opt[aria-pressed="true"]{border-color:var(--wine);background:var(--wine);color:var(--paper)}
+.builder-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+@media (max-width:900px){.builder{grid-template-columns:1fr}.builder-view{min-height:0}}
+
+.custom-form-wrap{margin-top:clamp(3rem,6vw,4.5rem);display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.custom-form-wrap>*{min-width:0}
+.custom-form-wrap img{border-radius:var(--radius);aspect-ratio:1/1;object-fit:cover;width:100%}
+.ideas{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.ideas span{font:400 .78rem/1 var(--f-mono);border:1px solid var(--line-dark);border-radius:999px;padding:.45rem .65rem;color:var(--on-dark-2)}
+form.custom{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:grid;gap:.4rem;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font:500 .72rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2)}
+.field input,.field select,.field textarea{width:100%;background:rgba(0,0,0,.18);border:1px solid var(--line-dark);border-radius:10px;padding:.8rem .9rem;color:var(--on-dark)}
+.field select option{color:#2A1719;background:#F3E9DC}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field small{font-size:.8rem;color:var(--on-dark-2)}
+@media (max-width:900px){.custom-form-wrap{grid-template-columns:1fr}}
+@media (max-width:520px){form.custom{grid-template-columns:1fr}}
+
+/* message sheet (used for WhatsApp handoff) */
+.sheet{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(10,5,6,.6);padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet-card{background:var(--paper);color:var(--on-paper);border-radius:18px;max-width:520px;width:100%;padding:1.6rem;display:grid;gap:1rem;max-height:90vh;overflow:auto}
+.sheet-card h3{font-size:1.6rem}
+.sheet-card pre{white-space:pre-wrap;font:400 .85rem/1.55 var(--f-mono);background:var(--paper-2);border-radius:10px;padding:1rem;margin:0;max-height:40vh;overflow:auto;user-select:all}
+.sheet-card .row{display:flex;flex-wrap:wrap;gap:.6rem}
+.sheet-card .small{font-size:.85rem;color:var(--on-paper-2)}
+
+/* cart drawer */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:70;background:var(--paper);color:var(--on-paper);display:grid;grid-template-rows:auto 1fr auto;box-shadow:-20px 0 60px rgba(0,0,0,.4);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer header,.drawer footer{padding:1.2rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.drawer header{border-bottom:1px solid var(--line-paper)}
+.drawer header h3{font-size:1.5rem}
+.drawer footer{border-top:1px solid var(--line-paper);display:grid}
+.drawer .x{background:none;border:1px solid var(--line-paper);border-radius:999px;padding:.4rem .8rem;cursor:pointer;color:var(--on-paper)}
+.drawer-items{overflow:auto;padding:0 1.4rem}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:.9rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line-paper)}
+.line img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.line b{font-weight:600;font-size:.95rem;display:block}
+.line small{font:400 .76rem/1.3 var(--f-mono);color:var(--on-paper-2)}
+.line .stepper{margin-top:.4rem}
+.empty{padding:2.5rem 0;color:var(--on-paper-2);display:grid;gap:.6rem}
+.empty b{font:italic 500 1.4rem/1.2 var(--f-display);color:var(--on-paper)}
+.subtotal{display:flex;justify-content:space-between;font:500 1.05rem/1 var(--f-mono);font-variant-numeric:tabular-nums;margin-bottom:.4rem}
+.scrim{position:fixed;inset:0;z-index:65;background:rgba(10,5,6,.55)}
+.toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--paper);color:var(--on-paper);border-radius:999px;padding:.75rem 1.2rem;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+/* story + gallery */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.story>*{min-width:0}
+.story blockquote{margin:0;font:italic 400 clamp(1.7rem,3.4vw,2.6rem)/1.2 var(--f-display)}
+.story blockquote span{color:var(--wine)}
+.story p{color:var(--on-paper-2);max-width:56ch}
+.story .sig{font:400 2.2rem/1 var(--f-script);color:var(--wine)}
+.story-col{display:grid;gap:1.3rem}
+.promises{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.5rem;margin-top:.5rem}
+.promises div{display:grid;gap:.2rem;padding-top:.8rem;border-top:1px solid var(--line-paper)}
+.promises b{font:500 1.1rem/1.2 var(--f-display)}
+.promises span{font-size:.88rem;color:var(--on-paper-2)}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-top:clamp(3rem,6vw,4.5rem)}
+.mosaic a{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;border-radius:8px}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease, filter .5s ease;filter:saturate(.92)}
+.mosaic a:hover img{transform:scale(1.06);filter:saturate(1.05)}
+.ig-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}
+@media (max-width:900px){.story{grid-template-columns:1fr}.mosaic{grid-template-columns:repeat(3,1fr)}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 2fr;gap:clamp(2rem,5vw,4rem)}
+.faq>*{min-width:0}
+@media (max-width:900px){.faq{grid-template-columns:1fr}}
+
+/* footer */
+footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-block:3.5rem 2.5rem}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
+.foot>*{min-width:0}
+.foot h4{margin:0 0 .9rem;font:500 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.foot a{text-decoration:none;color:var(--on-dark-2);font-size:.93rem}
+.foot a:hover{color:var(--gold-soft)}
+.foot p{color:var(--on-dark-2);font-size:.93rem;max-width:36ch;margin-top:1rem}
+.fine{margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font:400 .76rem/1.4 var(--f-mono);color:var(--on-dark-2)}
+@media (max-width:900px){.foot{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- Inline logo symbol, reused in header + footer -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 240 240">
+    <circle cx="120" cy="120" r="118" fill="#5A1726"/>
+    <circle cx="120" cy="120" r="104" fill="none" stroke="#C9A15B" stroke-width="5"/>
+    <g transform="translate(120 122) scale(0.86) translate(-100 -110)" fill="none" stroke="#F3E9DC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 196 C52 190 84 178 100 158 C66 132 30 104 34 70 C38 36 84 26 100 62 C116 26 162 36 166 70 C170 104 134 132 100 158 C94 166 92 178 102 182 C114 186 120 170 108 166 C98 163 126 186 178 196"/>
+      <path stroke="#C9A15B" stroke-width="8" d="M100 98 a5 5 0 1 1 6 6 a11 11 0 1 1 -16 -14 a18 18 0 1 1 26 22"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Tangled in Rizz, home">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span class="wordmark"><b>Tangled</b><i>in Rizz</i></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#kits">Kits &amp; Yarn</a>
+      <a href="#learn">Learn</a>
+      <a href="#custom">Custom orders</a>
+      <a href="#story">Our story</a>
+      <a href="research.html">Brand &amp; research</a>
+    </nav>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="cart-btn" id="cartBtn" aria-label="Open bag">Bag <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Handmade crochet · India</span>
+      <h1>Flowers that stay <em>forever.</em></h1>
+      <p class="lede">Crochet bouquets, keepsakes and little luxuries, stitched by hand one loop at a time. Shop the pieces, pick up a kit to make your own, learn with us online, or tell us what you're dreaming of and we'll make it for you.</p>
+      <div class="hero-cta">
+        <a class="btn btn--gold" href="#shop">Shop handmade</a>
+        <a class="btn btn--ghost" href="#custom">Design your bouquet</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>100%</b><span>Hand-stitched</span></div>
+        <div><b>Pan-India</b><span>Shipping</span></div>
+        <div><b>24 h</b><span>Custom quotes</span></div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stage-fallback" id="stageFallback"><img src="assets/img/bouquet.jpg" alt="Crochet forever-flower bouquet in ivory and gold wrap"></div>
+      <div class="stage-tag" aria-hidden="true"><b>Wine Rose</b><span>milk cotton · 4 ply</span></div>
+      <span class="stage-hint">Drag to spin the yarn</span>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Forever bouquets</span><span>Rose keychains</span><span>Phone covers</span><span>Granny-square bags</span><span>Bookmarks</span><span>Nursery mobiles</span><span>DIY kits</span><span>Milk-cotton yarn</span><span>Online classes</span><span>Made to order</span>
+    <span>Forever bouquets</span><span>Rose keychains</span><span>Phone covers</span><span>Granny-square bags</span><span>Bookmarks</span><span>Nursery mobiles</span><span>DIY kits</span><span>Milk-cotton yarn</span><span>Online classes</span><span>Made to order</span>
+  </div>
+</div>
+
+<section class="band band--paper" aria-labelledby="ways-h">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Four ways to get tangled</span>
+      <h2 id="ways-h">Buy it, make it, learn it, <em>or dream it up.</em></h2>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 21c-5 0-8-3-8-7 0-3 2-5 5-5 2 0 3 1 3 3"/><path d="M18 12c0-2 1-3 3-3 3 0 5 2 5 5 0 4-3 7-8 7"/><circle cx="18" cy="14" r="2.4"/><path d="M18 21v11M18 27c-3 0-5-2-6-4M18 25c3 0 5-2 6-4"/></svg>
+        <h3>Handmade pieces</h3>
+        <p>Forever-flower bouquets, keychains, phone covers, bags, bookmarks and nursery sets. Ready to gift.</p>
+        <a href="#shop">Shop the pieces →</a>
+      </div>
+      <div class="way">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="12" width="26" height="18" rx="2"/><path d="M5 17h26M15 12v-3a3 3 0 0 1 6 0v3"/><circle cx="12" cy="24" r="2.5"/><path d="M19 22l8 5"/></svg>
+        <h3>Kits &amp; materials</h3>
+        <p>Everything in one box: yarn, hook, markers, stems and a step-by-step pattern. Plus yarn and tools by the piece.</p>
+        <a href="#kits">See kits &amp; yarn →</a>
+      </div>
+      <div class="way">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="7" width="28" height="18" rx="2"/><path d="M15 12l6 4-6 4z"/><path d="M12 30h12"/></svg>
+        <h3>Online classes</h3>
+        <p>Recorded lessons you can pause and replay, plus live Sunday help. From your first chain to your first bouquet.</p>
+        <a href="#learn">Start learning →</a>
+      </div>
+      <div class="way">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 29l4-1 15-15-3-3-15 15z"/><path d="M21 12l3 3"/><path d="M22 6c4 0 8 4 8 8"/></svg>
+        <h3>Custom orders</h3>
+        <p>Your colours, your flowers, your idea. Wedding favours, portrait dolls, name charms, corporate gifting.</p>
+        <a href="#custom">Request a custom piece →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--ink" id="shop" aria-labelledby="shop-h">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The shop</span>
+      <h2 id="shop-h">Small things, <em>made slowly.</em></h2>
+      <p class="lede">Every piece is crocheted by hand after you order, so no two are exactly alike. Most ship within 5–7 days.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter products" id="filters"></div>
+    <div class="grid" id="productGrid"></div>
+    <p class="note">Need it in a different colour or size? Every product can be customised. <a href="#custom">Ask us</a>.</p>
+  </div>
+</section>
+
+<section class="band band--paper" id="kits" aria-labelledby="kits-h">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">DIY kits &amp; materials</span>
+      <h2 id="kits-h">Make your own <em>forever flowers.</em></h2>
+      <p class="lede">Each kit has everything you need to finish the project, with a printed pattern and a QR code that opens the matching video lesson.</p>
+    </div>
+    <div class="kits-layout">
+      <div class="kit-hero">
+        <img src="assets/img/kit.jpg" alt="Open crochet kit with wine, ivory, sage and mustard yarn, gold hook, markers and pattern card">
+        <div class="inside" aria-label="Inside every kit">
+          <span>Milk-cotton yarn</span><span>Ergonomic hook</span><span>Stitch markers</span><span>Tapestry needle</span><span>Floral wire</span><span>Printed pattern</span><span>Video lesson</span>
+        </div>
+      </div>
+      <div class="kit-list" id="kitList"></div>
+    </div>
+
+    <div class="materials">
+      <div>
+        <div class="section-head" style="margin-bottom:1.5rem">
+          <span class="eyebrow">Materials by the piece</span>
+          <h3 style="font-size:var(--step-3)">The same yarn and tools <em>we use.</em></h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Item</th><th scope="col">Spec</th><th scope="col">Price</th><th scope="col"><span class="visually-hidden" style="position:absolute;clip:rect(0 0 0 0)">Add</span></th></tr></thead>
+            <tbody id="materialRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <img src="assets/img/yarn-wall.jpg" alt="Shelf of milk-cotton yarn sorted by colour from wine to ivory">
+    </div>
+  </div>
+</section>
+
+<section class="band band--moss" id="learn" aria-labelledby="learn-h">
+  <div class="wrap">
+    <div class="learn-top">
+      <div class="section-head" style="margin:0">
+        <span class="eyebrow">Online classes</span>
+        <h2 id="learn-h">From your first chain <em>to your first bouquet.</em></h2>
+        <p class="lede">Self-paced video lessons filmed close-up over the hands, so you can see every loop. Pause, rewind, and bring questions to the live help session every Sunday.</p>
+      </div>
+      <img src="assets/img/course.jpg" alt="Hands crocheting a wine-red rose in front of a laptop playing a lesson">
+    </div>
+    <div class="course-grid" id="courseGrid"></div>
+
+    <div class="curriculum">
+      <div class="section-head" style="margin:0">
+        <span class="eyebrow">Inside Forever Flowers</span>
+        <h3 style="font-size:var(--step-3)">What you'll make, <em>lesson by lesson.</em></h3>
+        <p class="lede" style="font-size:1rem">Lifetime access. Works on phone, tablet or laptop.</p>
+      </div>
+      <div>
+        <details open><summary>Tools, yarn and reading a pattern <span class="mono">3 lessons</span></summary><p>Choosing milk cotton versus acrylic, hook sizes, holding tension, and how to read the stitch charts in our kits.</p></details>
+        <details><summary>The rolled rose <span class="mono">4 lessons</span></summary><p>Our best-seller. Petal strips, rolling, shaping, and finishing with a wired stem that bends without showing.</p></details>
+        <details><summary>Sunflowers, daisies and tulips <span class="mono">5 lessons</span></summary><p>Working in the round, layered petals and the cupped tulip. Swap colours and you have a whole garden.</p></details>
+        <details><summary>Leaves, lavender and baby's breath <span class="mono">3 lessons</span></summary><p>The fillers that make a bouquet look full and expensive.</p></details>
+        <details><summary>Wrapping a gift-ready bouquet <span class="mono">2 lessons</span></summary><p>Layering florist paper, the fan fold, ribbon ties and photographing your bouquet for Instagram.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--velvet" id="custom" aria-labelledby="custom-h">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Custom orders</span>
+      <h2 id="custom-h">Tell us the idea. <em>We'll untangle it.</em></h2>
+      <p class="lede">Bouquets in your wedding colours, a doll of you and your dog, keychains with initials, return gifts for 80 guests. If it can be crocheted, we'll make it.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step"><h3>Share your idea</h3><p>Use the bouquet builder or the form below. Add a photo or Pinterest reference if you have one.</p></div>
+      <div class="step"><h3>Sketch &amp; quote</h3><p>Within 24 hours we send a sketch, colour swatches, price and delivery date on WhatsApp.</p></div>
+      <div class="step"><h3>We crochet it</h3><p>Confirm with a 50% advance. We send progress photos while we make it.</p></div>
+      <div class="step"><h3>Gift-wrapped &amp; shipped</h3><p>Packed in a keepsake box and shipped anywhere in India, with tracking.</p></div>
+    </div>
+
+    <div class="builder" aria-labelledby="builder-h">
+      <div class="builder-view">
+        <canvas id="bouquetCanvas" width="880" height="968" aria-label="Live preview of your bouquet"></canvas>
+        <div class="total"><span>Estimated total</span><b id="bTotal">₹0</b></div>
+      </div>
+      <div class="builder-form">
+        <div style="display:grid;gap:.5rem">
+          <span class="eyebrow" style="color:var(--wine)">Bouquet builder</span>
+          <h3 id="builder-h">Build a bouquet <em>that never wilts.</em></h3>
+        </div>
+        <div class="flower-rows" id="flowerRows"></div>
+        <div class="opt-group"><span>Wrap</span><div class="opts" id="wrapOpts"></div></div>
+        <div class="opt-group"><span>Ribbon</span><div class="opts" id="ribbonOpts"></div></div>
+        <div class="opt-group"><span>Extras</span><div class="opts" id="extraOpts"></div></div>
+        <div class="builder-actions">
+          <button class="btn btn--wine" id="bAdd" type="button">Add bouquet to bag</button>
+          <button class="btn btn--line" id="bAsk" type="button">Send to us on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="custom-form-wrap">
+      <div>
+        <img src="assets/img/custom-dolls.jpg" alt="Custom crochet dolls of a couple and a crochet portrait of their beagle, beside the reference photo and sketch">
+        <div class="ideas" aria-label="Popular custom requests">
+          <span>Portrait dolls</span><span>Pet portraits</span><span>Wedding bouquets</span><span>Return gifts</span><span>Name keychains</span><span>Car hangings</span><span>Baby sets</span><span>Corporate gifting</span>
+        </div>
+      </div>
+      <form class="custom" id="customForm" novalidate>
+        <div class="field"><label for="cName">Your name</label><input id="cName" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="cPhone">WhatsApp number</label><input id="cPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91"></div>
+        <div class="field"><label for="cType">What should we make?</label>
+          <select id="cType" name="type">
+            <option>Bouquet</option><option>Keychain or bag charm</option><option>Phone cover or pouch</option><option>Bag or tote</option><option>Baby or nursery set</option><option>Portrait or pet doll</option><option>Wedding or event favours</option><option>Corporate gifting</option><option>Something else</option>
+          </select></div>
+        <div class="field"><label for="cQty">Quantity</label><input id="cQty" name="qty" type="number" min="1" value="1" inputmode="numeric"></div>
+        <div class="field"><label for="cDate">Needed by</label><input id="cDate" name="date" type="date"></div>
+        <div class="field"><label for="cBudget">Budget</label>
+          <select id="cBudget" name="budget"><option>Under ₹500</option><option>₹500 – ₹1,500</option><option selected>₹1,500 – ₹3,000</option><option>₹3,000 – ₹6,000</option><option>₹6,000+</option></select></div>
+        <div class="field full"><label for="cColours">Colours</label><input id="cColours" name="colours" placeholder="e.g. wine, ivory and a little gold"></div>
+        <div class="field full"><label for="cIdea">Describe your idea</label><textarea id="cIdea" name="idea" placeholder="Who is it for, the occasion, sizes, any names or text to include…"></textarea></div>
+        <div class="field full"><label for="cRef">Reference photo (optional)</label><input id="cRef" name="ref" type="file" accept="image/*"><small id="cRefNote">You'll attach this in WhatsApp after you send the message.</small></div>
+        <div class="field full" style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center">
+          <button class="btn btn--gold" type="submit">Request a quote</button>
+          <small style="color:var(--on-dark-2)">We reply within 24 hours.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band band--paper" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="story">
+      <img src="assets/img/rose-keychain.jpg" alt="Hand holding a deep red crochet rose keychain against palm leaves" style="border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%">
+      <div class="story-col">
+        <span class="eyebrow">Our story</span>
+        <h2 id="story-h" class="visually-hidden" style="position:absolute;clip:rect(0 0 0 0)">Our story</h2>
+        <blockquote>Real flowers fade in a week. <span>Ours stay</span> on the dashboard, the bookshelf and the bedside table for years.</blockquote>
+        <p>Tangled in Rizz began with a single crochet rose and a lot of tangled yarn. Today every bouquet, charm and cover is still made by hand, in small batches, with soft milk-cotton yarn and a lot of patience.</p>
+        <p>We teach what we know too, because the slow, quiet hour with a hook is the best part.</p>
+        <span class="sig">with love, Tangled in Rizz</span>
+        <div class="promises">
+          <div><b>Made after you order</b><span>Nothing sits in a warehouse.</span></div>
+          <div><b>Soft, skin-safe yarn</b><span>Milk cotton for baby pieces.</span></div>
+          <div><b>Gift-ready packing</b><span>Keepsake box and a handwritten note.</span></div>
+          <div><b>Progress photos</b><span>See your custom piece being made.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="mosaic" aria-label="From our Instagram">
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/bouquet.jpg" alt="Forever bouquet against a brick wall" loading="lazy"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/burgundy-set.jpg" alt="Wine phone cover, pouch and cherry keychain" loading="lazy"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/nursery.jpg" alt="Crochet nursery mobile, baby sweater and booties" loading="lazy"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/bag-bookmarks.jpg" alt="Granny-square bag with crochet bookmarks" loading="lazy"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/bouquet-pastel.jpg" alt="Tulip, sunflower and daisy crochet bouquet" loading="lazy"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/tote-hat.jpg" alt="Granny-square tote and bucket hat" loading="lazy"></a>
+    </div>
+    <div class="ig-row">
+      <span class="mono" style="letter-spacing:.08em;color:var(--on-paper-2)">@tangledinrizz on Instagram</span>
+      <a class="btn btn--line btn--sm" href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener">Follow along ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band--ink" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <div class="section-head" style="margin:0">
+      <span class="eyebrow">Questions</span>
+      <h2 id="faq-h">Good to <em>know.</em></h2>
+    </div>
+    <div>
+      <details open><summary>How long do crochet flowers last?</summary><p>For years. They don't need water or sunlight. Keep them away from damp, and dust them now and then with a soft brush or a hair dryer on the cool setting.</p></details>
+      <details><summary>How long does an order take?</summary><p>Ready designs ship in 5–7 days. Custom pieces take 7–21 days depending on size; we confirm the exact date with your quote. Rush orders are possible, so just ask.</p></details>
+      <details><summary>Do you ship across India?</summary><p>Yes, to every serviceable PIN code, with tracking. Delivery usually takes 3–6 days after dispatch.</p></details>
+      <details><summary>How do I pay?</summary><p>Checkout happens on WhatsApp: you send your bag, we confirm stock and shipping, and you pay by UPI or bank transfer. Custom orders need a 50% advance.</p></details>
+      <details><summary>I've never crocheted. Which course should I start with?</summary><p>Start with Hook &amp; Loop. It covers the basic stitches and ends with a keychain. Then move on to Forever Flowers. Add the matching kit so you have the right yarn from day one.</p></details>
+      <details><summary>Can I wash my crochet piece?</summary><p>Hand-wash gently in cold water with mild soap, press out the water in a towel and dry flat in the shade. Don't wash bouquets with wired stems; spot-clean those.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="Tangled in Rizz, back to top">
+          <svg aria-hidden="true"><use href="#mark"/></svg>
+          <span class="wordmark"><b>Tangled</b><i>in Rizz</i></span>
+        </a>
+        <p>Handmade crochet forever flowers, keepsakes, kits and classes. Made in India, one loop at a time.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Bouquets</a></li><li><a href="#shop">Keychains &amp; charms</a></li><li><a href="#shop">Covers &amp; bags</a></li><li><a href="#kits">Kits &amp; yarn</a></li></ul></div>
+      <div><h4>Make</h4><ul><li><a href="#learn">Online classes</a></li><li><a href="#custom">Bouquet builder</a></li><li><a href="#custom">Custom orders</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Say hello</h4><ul><li><a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="#" id="waLink">WhatsApp</a></li><li><a href="research.html">Brand &amp; research</a></li></ul></div>
+    </div>
+    <div class="fine"><span>© <span id="yr">2026</span> Tangled in Rizz</span><span>Prices in ₹ INR, inclusive of GST</span></div>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Your bag">
+  <header><h3>Your bag</h3><button class="x" id="closeCart" type="button">Close</button></header>
+  <div class="drawer-items" id="cartItems"></div>
+  <footer>
+    <div class="subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+    <small style="color:var(--on-paper-2);margin-bottom:.8rem">Shipping is confirmed on WhatsApp. Free above ₹1,999.</small>
+    <button class="btn btn--wine" id="checkout" type="button" style="justify-content:center">Checkout on WhatsApp</button>
+  </footer>
+</aside>
+
+<!-- WhatsApp hand-off sheet -->
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-card">
+    <h3 id="sheetTitle">Your message is ready</h3>
+    <p class="small">Open WhatsApp to send it, or copy it and send to <b class="mono" id="waNumberText"></b>.</p>
+    <pre id="sheetText"></pre>
+    <div class="row">
+      <a class="btn btn--wine" id="sheetOpen" target="_blank" rel="noopener" href="#">Open WhatsApp ↗</a>
+      <button class="btn btn--line" id="sheetCopy" type="button">Copy message</button>
+      <button class="btn btn--line" id="sheetClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ CONFIG: edit these ============ */
+const CONFIG = {
+  whatsapp: "919999999999",           // TODO: business WhatsApp number, country code first, digits only
+  whatsappDisplay: "+91 99999 99999", // TODO: shown to visitors
+  freeShippingAbove: 1999
+};
+
+/* ============ DATA (placeholder prices: edit freely) ============ */
+const PRODUCTS = [
+  {id:"p-grand",  name:"Grand Forever Bouquet", cat:"Bouquets", price:2999, img:"bouquet.jpg", pos:"50% 40%", badge:"Best-seller", note:"Roses, sunflowers, daisies, lavender and baby's breath in ivory and gold wrap."},
+  {id:"p-sunny",  name:"Sunny Tulip Bouquet", cat:"Bouquets", price:1499, img:"bouquet-pastel.jpg", pos:"50% 50%", note:"Pink tulips, sunflowers and daisies in kraft wrap with a satin bow."},
+  {id:"p-rosekc", name:"Wine Rose Keychain", cat:"Keychains", price:199, img:"rose-keychain.jpg", pos:"50% 55%", badge:"Gift under ₹200", note:"Rolled rose with a leaf on a silver ring."},
+  {id:"p-cherry", name:"Cherry Pair Keychain", cat:"Keychains", price:229, img:"burgundy-set.jpg", pos:"72% 85%", note:"Two plump crochet cherries with stitched leaves."},
+  {id:"p-cover",  name:"Wine Rose Phone Cover", cat:"Covers & Pouches", price:749, img:"burgundy-set.jpg", pos:"28% 50%", note:"Made to fit your phone model. Tell us which one at checkout."},
+  {id:"p-pouch",  name:"Scallop Envelope Pouch", cat:"Covers & Pouches", price:599, img:"burgundy-set.jpg", pos:"70% 25%", note:"Wine pouch with an ivory scallop edge and a gold bow."},
+  {id:"p-granny", name:"Noir Granny-Square Bag", cat:"Bags", price:1399, img:"bag-bookmarks.jpg", pos:"25% 50%", note:"Black, grey and white squares with a long strap."},
+  {id:"p-tote",   name:"Berry Granny Tote", cat:"Bags", price:1499, img:"tote-hat.jpg", pos:"30% 45%", note:"Raspberry, mustard and sage squares. Fits a laptop."},
+  {id:"p-sunbm",  name:"Sunflower Bookmark", cat:"Bookmarks", price:179, img:"bag-bookmarks.jpg", pos:"75% 25%", note:"A sunflower on a stem that sits on the page."},
+  {id:"p-braid",  name:"Braided Bookmark with Blossom", cat:"Bookmarks", price:149, img:"bag-bookmarks.jpg", pos:"80% 80%", note:"Forest-green braid with a little pink flower. Popular for the Quran and journals."},
+  {id:"p-mobile", name:"Moon & Clouds Nursery Mobile", cat:"Baby & Nursery", price:1899, img:"nursery.jpg", pos:"50% 20%", note:"Fluffy moon, clouds and stars on a wooden hoop."},
+  {id:"p-sweater",name:"Little Hearts Baby Sweater", cat:"Baby & Nursery", price:1299, img:"nursery.jpg", pos:"25% 80%", note:"Soft milk cotton, 0–24 months. Choose size at checkout."}
+];
+const KITS = [
+  {id:"k-rose", name:"Forever Rose Kit", price:699, level:"Beginner", time:"2–3 hrs", makes:"3 roses with stems", note:"Our signature rolled rose. The easiest way to make your first flower."},
+  {id:"k-keys", name:"Charm Keychain Kit", price:549, level:"Beginner", time:"1–2 hrs", makes:"Strawberry + cherry charms", note:"Two tiny projects that teach magic ring, increases and stuffing."},
+  {id:"k-mini", name:"Mini Bouquet Kit", price:1499, level:"Improver", time:"8–10 hrs", makes:"7-stem bouquet + wrap", note:"Roses, daisies and leaves with florist paper and ribbon to wrap it."},
+  {id:"k-start",name:"Beginner Starter Box", price:1199, level:"First timer", time:"Self-paced", makes:"Practice swatch + coaster + keychain", note:"Hooks in 3 sizes, 6 yarn colours, markers, needle and a stitch guide."}
+];
+const MATERIALS = [
+  {id:"m-milk", name:"Milk-cotton yarn", spec:"50 g · 4 ply · 24 colours", price:95},
+  {id:"m-acr",  name:"Soft acrylic yarn", spec:"100 g · 8 ply", price:120},
+  {id:"m-hook", name:"Ergonomic hook set", spec:"9 sizes, 2–6 mm", price:449},
+  {id:"m-mark", name:"Stitch markers", spec:"Pack of 20", price:79},
+  {id:"m-wire", name:"Floral stem wire", spec:"20 pcs · 40 cm", price:99},
+  {id:"m-wrap", name:"Bouquet wrapping paper", spec:"10 sheets + ribbon", price:149},
+  {id:"m-ring", name:"Keyring hardware", spec:"Pack of 10", price:89},
+  {id:"m-eyes", name:"Safety eyes", spec:"Pack of 20 pairs", price:99}
+];
+const COURSES = [
+  {id:"c-basic", level:"Level 1 · Beginner", name:"Hook & Loop", price:999, note:"Never held a hook? Start here.", points:["12 short video lessons","Chain, single, double and magic ring","Finish with your own keychain","Live help every Sunday"]},
+  {id:"c-flowers", featured:true, level:"Level 2 · Signature", name:"Forever Flowers", price:2499, note:"Our most-loved class: make and wrap a full bouquet.", points:["17 lessons, about 6 hours","Rose, sunflower, daisy, tulip, lavender","Bouquet wrapping and photography","Certificate of completion","Add the Mini Bouquet Kit and save ₹300"]},
+  {id:"c-biz", level:"Level 3 · Business", name:"Stitch to Sell", price:3999, note:"Turn your crochet into a small business.", points:["Pricing that pays for your time","Product photos on a phone","Instagram, WhatsApp orders and shipping","Two 1:1 mentoring calls"]}
+];
+const FLOWERS = [
+  {k:"rose",      name:"Rolled rose",     price:149, color:"#C2465E"},
+  {k:"sunflower", name:"Sunflower",       price:169, color:"#E2A72E"},
+  {k:"daisy",     name:"Daisy",           price:99,  color:"#F7F3EA"},
+  {k:"tulip",     name:"Tulip",           price:129, color:"#E89AAE"},
+  {k:"lavender",  name:"Lavender stem",   price:89,  color:"#8E3A8C"},
+  {k:"babys",     name:"Baby's breath",   price:69,  color:"#FFFFFF"}
+];
+const WRAPS = [
+  {k:"ivory", name:"Ivory & gold", price:149, color:"#F4EDE1", edge:"#C9A15B"},
+  {k:"blush", name:"Blush",        price:149, color:"#EFC9C3", edge:"#D99A90"},
+  {k:"kraft", name:"Kraft",        price:99,  color:"#C9A27A", edge:"#A97E55"},
+  {k:"noir",  name:"Noir",         price:179, color:"#2A2224", edge:"#C9A15B"}
+];
+const RIBBONS = [
+  {k:"gold", name:"Gold satin", color:"#C9A15B"},
+  {k:"wine", name:"Wine velvet", color:"#6E1F30"},
+  {k:"blush",name:"Blush satin", color:"#E7A9B4"},
+  {k:"ivory",name:"Ivory",      color:"#F6F0E6"}
+];
+const EXTRAS = [
+  {k:"lights", name:"Fairy lights", price:149},
+  {k:"box",    name:"Keepsake box", price:199},
+  {k:"note",   name:"Handwritten note", price:0}
+];
+
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true, 2200); }
+$("#yr").textContent = new Date().getFullYear();
+
+/* ============ nav ============ */
+$("#menuBtn").addEventListener("click", e => { const n=$("#nav"); const o=n.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); });
+$("#nav").addEventListener("click", e => { if(e.target.tagName==="A"){ $("#nav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", false);} });
+
+/* ============ shop ============ */
+const CATS = ["All", ...new Set(PRODUCTS.map(p=>p.cat))];
+let activeCat = store.get("tir-cat","All"); if(!CATS.includes(activeCat)) activeCat="All";
+function renderFilters(){
+  $("#filters").innerHTML = CATS.map(c=>`<button class="chip" type="button" aria-pressed="${c===activeCat}" data-cat="${c}">${c}</button>`).join("");
+}
+function renderProducts(){
+  const list = PRODUCTS.filter(p=>activeCat==="All"||p.cat===activeCat);
+  $("#productGrid").innerHTML = list.map(p=>`
+    <article class="card">
+      <div class="card-media" data-tilt>
+        <img src="assets/img/${p.img}" alt="${p.name}" loading="lazy" style="object-position:${p.pos}">
+        ${p.badge?`<span class="badge">${p.badge}</span>`:""}
+      </div>
+      <div class="card-row"><h3>${p.name}</h3><span class="price">${inr(p.price)}</span></div>
+      <p>${p.note}</p>
+      <button class="btn btn--ghost btn--sm" type="button" data-add="${p.id}">Add to bag</button>
+    </article>`).join("");
+  bindTilt();
+}
+$("#filters").addEventListener("click", e=>{ const b=e.target.closest("[data-cat]"); if(!b) return; activeCat=b.dataset.cat; store.set("tir-cat",activeCat); renderFilters(); renderProducts(); });
+renderFilters(); renderProducts();
+
+/* subtle 3D tilt on product images */
+function bindTilt(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(hover: none)").matches) return;
+  document.querySelectorAll("[data-tilt]").forEach(el=>{
+    el.addEventListener("pointermove", e=>{ const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg)`; });
+    el.addEventListener("pointerleave", ()=>{ el.style.transform=""; });
+  });
+}
+
+/* ============ kits / materials / courses ============ */
+$("#kitList").innerHTML = KITS.map(k=>`
+  <div class="kit">
+    <h3>${k.name}</h3>
+    <p>${k.note}</p>
+    <div class="meta"><span>${k.level}</span><span>${k.time}</span><span>Makes: ${k.makes}</span></div>
+    <div class="side"><span class="price" style="font-size:1.2rem">${inr(k.price)}</span><button class="btn btn--wine btn--sm" type="button" data-add="${k.id}">Add kit</button></div>
+  </div>`).join("");
+$("#materialRows").innerHTML = MATERIALS.map(m=>`
+  <tr><td>${m.name}</td><td style="color:var(--on-paper-2)">${m.spec}</td><td class="num">${inr(m.price)}</td><td><button class="add-mini" type="button" data-add="${m.id}" aria-label="Add ${m.name} to bag">+</button></td></tr>`).join("");
+$("#courseGrid").innerHTML = COURSES.map(c=>`
+  <article class="course${c.featured?" featured":""}">
+    <span class="level">${c.level}</span>
+    <h3>${c.name}</h3>
+    <p>${c.note}</p>
+    <ul>${c.points.map(p=>`<li>${p}</li>`).join("")}</ul>
+    <div class="course-foot"><span class="price">${inr(c.price)}</span><button class="btn ${c.featured?"btn--wine":"btn--gold"} btn--sm" type="button" data-add="${c.id}">Enrol</button></div>
+  </article>`).join("");
+
+/* ============ cart ============ */
+const CATALOG = {};
+PRODUCTS.forEach(p=>CATALOG[p.id]={name:p.name, price:p.price, img:"assets/img/"+p.img, kind:"Handmade"});
+KITS.forEach(k=>CATALOG[k.id]={name:k.name, price:k.price, img:"assets/img/kit.jpg", kind:"DIY kit"});
+MATERIALS.forEach(m=>CATALOG[m.id]={name:m.name+" ("+m.spec+")", price:m.price, img:"assets/img/yarn-wall.jpg", kind:"Material"});
+COURSES.forEach(c=>CATALOG[c.id]={name:c.name+" online class", price:c.price, img:"assets/img/course.jpg", kind:"Online class"});
+let cart = store.get("tir-cart", []).filter(l => l.custom || CATALOG[l.id]);
+function saveCart(){ store.set("tir-cart", cart); renderCart(); }
+function addToCart(id){
+  const line = cart.find(l=>l.id===id && !l.custom);
+  if(line) line.qty++; else cart.push({id, qty:1});
+  saveCart(); toast("Added: " + CATALOG[id].name);
+}
+function lineInfo(l){ return l.custom ? l.custom : CATALOG[l.id]; }
+function renderCart(){
+  const count = cart.reduce((a,l)=>a+l.qty,0);
+  $("#cartCount").textContent = count;
+  const sub = cart.reduce((a,l)=>a+lineInfo(l).price*l.qty,0);
+  $("#subtotal").textContent = inr(sub);
+  $("#checkout").disabled = !cart.length;
+  $("#cartItems").innerHTML = cart.length ? cart.map((l,i)=>{ const it=lineInfo(l); return `
+    <div class="line">
+      <img src="${it.img}" alt="">
+      <div style="min-width:0"><b>${it.name}</b><small>${it.kind}${it.detail?" · "+it.detail:""}</small>
+        <div class="stepper"><button type="button" data-dec="${i}" aria-label="Decrease">−</button><output>${l.qty}</output><button type="button" data-inc="${i}" aria-label="Increase">+</button></div></div>
+      <span class="price">${inr(it.price*l.qty)}</span>
+    </div>`;}).join("") : `<div class="empty"><b>Your bag is empty.</b><span>Add a bouquet, a kit or a class and it will show up here.</span></div>`;
+}
+document.addEventListener("click", e=>{
+  const a = e.target.closest("[data-add]"); if(a){ addToCart(a.dataset.add); return; }
+  const inc = e.target.closest("[data-inc]"); if(inc){ cart[+inc.dataset.inc].qty++; saveCart(); return; }
+  const dec = e.target.closest("[data-dec]"); if(dec){ const i=+dec.dataset.dec; cart[i].qty--; if(cart[i].qty<=0) cart.splice(i,1); saveCart(); }
+});
+function openCart(){ $("#drawer").hidden=false; $("#scrim").hidden=false; $("#closeCart").focus(); }
+function closeCart(){ $("#drawer").hidden=true; $("#scrim").hidden=true; }
+$("#cartBtn").addEventListener("click", openCart);
+$("#closeCart").addEventListener("click", closeCart);
+$("#scrim").addEventListener("click", closeCart);
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeCart(); $("#sheet").hidden=true; } });
+$("#checkout").addEventListener("click", ()=>{
+  const sub = cart.reduce((a,l)=>a+lineInfo(l).price*l.qty,0);
+  const lines = cart.map(l=>{ const it=lineInfo(l); return `• ${it.name}${it.detail?" ("+it.detail+")":""} × ${l.qty} = ${inr(it.price*l.qty)}`; });
+  const msg = `Hi Tangled in Rizz! I'd like to order:\n\n${lines.join("\n")}\n\nSubtotal: ${inr(sub)}${sub>=CONFIG.freeShippingAbove?" (free shipping)":""}\n\nName:\nDelivery address + PIN:\n`;
+  closeCart(); showSheet(msg);
+});
+renderCart();
+
+/* ============ WhatsApp hand-off ============ */
+const waUrl = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+$("#waLink").href = waUrl("Hi Tangled in Rizz!"); $("#waLink").target="_blank"; $("#waLink").rel="noopener";
+$("#waNumberText").textContent = CONFIG.whatsappDisplay;
+function showSheet(text){
+  $("#sheetText").textContent = text; $("#sheetOpen").href = waUrl(text);
+  $("#sheet").hidden=false; $("#sheetOpen").focus();
+}
+$("#sheetClose").addEventListener("click", ()=>$("#sheet").hidden=true);
+$("#sheet").addEventListener("click", e=>{ if(e.target.id==="sheet") $("#sheet").hidden=true; });
+$("#sheetCopy").addEventListener("click", ()=>{
+  const text=$("#sheetText").textContent;
+  const sel=()=>{ const r=document.createRange(); r.selectNodeContents($("#sheetText")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected: press Ctrl/Cmd + C"); };
+  try { navigator.clipboard.writeText(text).then(()=>toast("Message copied"), sel); } catch(e){ sel(); }
+});
+
+/* ============ custom request form ============ */
+$("#cRef").addEventListener("change", e=>{ const f=e.target.files[0]; $("#cRefNote").textContent = f ? `“${f.name}” selected. Attach it in WhatsApp after you send the message.` : "You'll attach this in WhatsApp after you send the message."; });
+$("#customForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const f = e.target, v = n => f.elements[n].value.trim();
+  const missing = ["name","phone"].filter(n=>!v(n));
+  if(missing.length){ f.elements[missing[0]].focus(); toast("Add your name and WhatsApp number so we can reply."); return; }
+  const msg = `Hi Tangled in Rizz! Custom order request:\n\nName: ${v("name")}\nWhatsApp: ${v("phone")}\nMake: ${v("type")} × ${v("qty")||1}\nNeeded by: ${v("date")||"Flexible"}\nBudget: ${v("budget")}\nColours: ${v("colours")||"Open to suggestions"}\n\nIdea: ${v("idea")||"-"}${f.elements.ref.files[0]?"\n\n(I'll attach a reference photo.)":""}`;
+  showSheet(msg);
+});
+
+/* ============ bouquet builder ============ */
+const B = store.get("tir-bouquet", null) || {counts:{rose:3,sunflower:2,daisy:3,tulip:0,lavender:2,babys:3}, wrap:"ivory", ribbon:"gold", extras:["note"]};
+function renderBuilderControls(){
+  $("#flowerRows").innerHTML = FLOWERS.map(f=>`
+    <div class="frow">
+      <span class="sw" style="background:${f.color}"></span>
+      <span class="nm">${f.name}<small>${inr(f.price)} each</small></span>
+      <span class="stepper"><button type="button" data-fl="${f.k}" data-d="-1" aria-label="One fewer ${f.name}">−</button><output>${B.counts[f.k]||0}</output><button type="button" data-fl="${f.k}" data-d="1" aria-label="One more ${f.name}">+</button></span>
+      <span class="lt">${inr((B.counts[f.k]||0)*f.price)}</span>
+    </div>`).join("");
+  $("#wrapOpts").innerHTML = WRAPS.map(w=>`<button type="button" class="opt" data-wrap="${w.k}" aria-pressed="${B.wrap===w.k}"><i style="background:${w.color}"></i>${w.name} · ${inr(w.price)}</button>`).join("");
+  $("#ribbonOpts").innerHTML = RIBBONS.map(r=>`<button type="button" class="opt" data-ribbon="${r.k}" aria-pressed="${B.ribbon===r.k}"><i style="background:${r.color}"></i>${r.name}</button>`).join("");
+  $("#extraOpts").innerHTML = EXTRAS.map(x=>`<button type="button" class="opt" data-extra="${x.k}" aria-pressed="${B.extras.includes(x.k)}">${x.name}${x.price?" · "+inr(x.price):" · free"}</button>`).join("");
+}
+function bouquetTotal(){
+  const f = FLOWERS.reduce((a,fl)=>a+(B.counts[fl.k]||0)*fl.price,0);
+  const w = WRAPS.find(x=>x.k===B.wrap).price;
+  const x = EXTRAS.filter(e=>B.extras.includes(e.k)).reduce((a,e)=>a+e.price,0);
+  return f+w+x;
+}
+function stems(){ return FLOWERS.reduce((a,f)=>a+(B.counts[f.k]||0),0); }
+function bouquetSummary(){
+  return FLOWERS.filter(f=>B.counts[f.k]).map(f=>`${B.counts[f.k]} ${f.name.toLowerCase()}`).join(", ") + `; ${WRAPS.find(w=>w.k===B.wrap).name} wrap, ${RIBBONS.find(r=>r.k===B.ribbon).name.toLowerCase()} ribbon` + (B.extras.length?"; "+EXTRAS.filter(e=>B.extras.includes(e.k)).map(e=>e.name.toLowerCase()).join(", "):"");
+}
+function updateBuilder(){ store.set("tir-bouquet", B); renderBuilderControls(); $("#bTotal").textContent = inr(bouquetTotal()); drawBouquet(); }
+$("#custom").addEventListener("click", e=>{
+  const fl = e.target.closest("[data-fl]");
+  if(fl){ const k=fl.dataset.fl; B.counts[k]=Math.max(0,Math.min(12,(B.counts[k]||0)+(+fl.dataset.d))); updateBuilder(); return; }
+  const w = e.target.closest("[data-wrap]"); if(w){ B.wrap=w.dataset.wrap; updateBuilder(); return; }
+  const r = e.target.closest("[data-ribbon]"); if(r){ B.ribbon=r.dataset.ribbon; updateBuilder(); return; }
+  const x = e.target.closest("[data-extra]"); if(x){ const k=x.dataset.extra; B.extras = B.extras.includes(k)?B.extras.filter(v=>v!==k):[...B.extras,k]; updateBuilder(); }
+});
+$("#bAdd").addEventListener("click", ()=>{
+  if(!stems()){ toast("Add at least one flower first."); return; }
+  cart.push({id:"custom-"+Date.now(), qty:1, custom:{name:"Custom forever bouquet", price:bouquetTotal(), img:"assets/img/bouquet.jpg", kind:"Made to order", detail:bouquetSummary()}});
+  saveCart(); toast("Custom bouquet added to your bag");
+});
+$("#bAsk").addEventListener("click", ()=>{
+  showSheet(`Hi Tangled in Rizz! I designed a bouquet on your website:\n\n${bouquetSummary()}\n\nEstimated total: ${inr(bouquetTotal())}\n\nNeeded by:\nDelivery PIN code:`);
+});
+
+/* canvas drawing of the bouquet */
+function rng(seed){ return ()=>{ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }; }
+function drawBouquet(){
+  const c=$("#bouquetCanvas"), x=c.getContext("2d"), W=c.width, H=c.height;
+  x.clearRect(0,0,W,H);
+  const wrap=WRAPS.find(w=>w.k===B.wrap), rib=RIBBONS.find(r=>r.k===B.ribbon);
+  const cx=W/2, tie=H*0.74;
+  // back paper fan
+  x.save();
+  for(let i=-3;i<=3;i++){
+    x.beginPath(); x.moveTo(cx,tie+30);
+    const a=i*0.26 - Math.PI/2, len=H*0.62;
+    x.lineTo(cx+Math.cos(a-0.16)*len, tie+30+Math.sin(a-0.16)*len);
+    x.quadraticCurveTo(cx+Math.cos(a)*len*1.06, tie+30+Math.sin(a)*len*1.06, cx+Math.cos(a+0.16)*len, tie+30+Math.sin(a+0.16)*len);
+    x.closePath(); x.fillStyle=shade(wrap.color, i%2? -8: 0); x.fill();
+    x.lineWidth=4; x.strokeStyle=wrap.edge; x.stroke();
+  }
+  x.restore();
+  // stems
+  const list=[]; FLOWERS.forEach(f=>{ for(let i=0;i<(B.counts[f.k]||0);i++) list.push(f.k); });
+  const r=rng(7+list.length*13);
+  // arrange: fillers at back, big blooms front
+  const order={lavender:0,babys:1,tulip:2,daisy:3,sunflower:4,rose:5};
+  list.sort((a,b)=>order[a]-order[b]);
+  const n=list.length;
+  const big = n>14 ? 1.15 : n>8 ? 1.3 : 1.45;
+  const pts=list.map((k,i)=>{
+    const ang = (r()-.5)*1.5 + (order[k]<2 ? (r()-.5)*.5 : 0);
+    const dist = (order[k]<2 ? 400 : order[k]<4 ? 330 : 270) + r()*70;
+    return {k, x: cx + Math.sin(ang)*dist*1.05, y: tie - Math.cos(ang)*dist};
+  });
+  x.lineCap="round";
+  pts.forEach(p=>{ x.beginPath(); x.moveTo(cx+(r()-.5)*24, tie); x.quadraticCurveTo((p.x+cx)/2, (p.y+tie)/2+30, p.x, p.y); x.strokeStyle="#4E7A3A"; x.lineWidth=8; x.stroke(); });
+  for(let i=0;i<Math.min(12,3+n);i++){ const a=(r()-.5)*1.8; drawLeaf(x, cx+Math.sin(a)*250, tie-Math.cos(a)*230, a-Math.PI/2, 44+r()*18); }
+  pts.forEach(p=>{ x.save(); x.translate(p.x,p.y); x.scale(big,big); drawFlower(x,p.k,0,0,r); x.restore(); });
+  // front wrap cone
+  x.beginPath(); x.moveTo(cx-250,H*0.52); x.quadraticCurveTo(cx-120,H*0.6,cx-40,tie+10); x.lineTo(cx-60,H*0.98); x.lineTo(cx+60,H*0.98); x.lineTo(cx+40,tie+10); x.quadraticCurveTo(cx+120,H*0.6,cx+250,H*0.52);
+  x.lineTo(cx+180,H*0.66); x.quadraticCurveTo(cx+60,H*0.72,cx,H*0.76); x.quadraticCurveTo(cx-60,H*0.72,cx-180,H*0.66); x.closePath();
+  const g=x.createLinearGradient(cx-250,0,cx+250,0); g.addColorStop(0,shade(wrap.color,-14)); g.addColorStop(.5,wrap.color); g.addColorStop(1,shade(wrap.color,-18));
+  x.fillStyle=g; x.fill(); x.lineWidth=5; x.strokeStyle=wrap.edge; x.stroke();
+  // ribbon
+  x.fillStyle=rib.color; x.strokeStyle=shade(rib.color,-25); x.lineWidth=2;
+  x.beginPath(); x.ellipse(cx-42,tie+18,40,18,-0.4,0,Math.PI*2); x.fill(); x.stroke();
+  x.beginPath(); x.ellipse(cx+42,tie+18,40,18,0.4,0,Math.PI*2); x.fill(); x.stroke();
+  x.beginPath(); x.moveTo(cx-6,tie+24); x.lineTo(cx-40,tie+110); x.lineTo(cx-18,tie+104); x.closePath(); x.fill();
+  x.beginPath(); x.moveTo(cx+6,tie+24); x.lineTo(cx+44,tie+106); x.lineTo(cx+22,tie+108); x.closePath(); x.fill();
+  x.beginPath(); x.arc(cx,tie+18,14,0,Math.PI*2); x.fill(); x.stroke();
+  // lights
+  if(B.extras.includes("lights")){ for(let i=0;i<22;i++){ const px=cx+(r()-.5)*460, py=H*0.2+r()*H*0.4; const gl=x.createRadialGradient(px,py,0,px,py,14); gl.addColorStop(0,"rgba(255,226,150,1)"); gl.addColorStop(1,"rgba(255,226,150,0)"); x.fillStyle=gl; x.beginPath(); x.arc(px,py,14,0,Math.PI*2); x.fill(); } }
+  if(!n){ x.fillStyle="#6B5450"; x.font="italic 500 40px 'Bodoni Moda', Georgia, serif"; x.textAlign="center"; x.fillText("Add some flowers →", cx, H*0.36); }
+}
+function shade(hex, amt){ const n=parseInt(hex.slice(1),16); let r=(n>>16)+amt, g=((n>>8)&255)+amt, b=(n&255)+amt; r=Math.max(0,Math.min(255,r)); g=Math.max(0,Math.min(255,g)); b=Math.max(0,Math.min(255,b)); return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
+function drawLeaf(x,px,py,a,s){ x.save(); x.translate(px,py); x.rotate(a+Math.PI/2); x.beginPath(); x.moveTo(0,0); x.quadraticCurveTo(s*.6,-s*.6,0,-s*1.6); x.quadraticCurveTo(-s*.6,-s*.6,0,0); x.fillStyle="#5E8F45"; x.fill(); x.strokeStyle="#3F6B2E"; x.lineWidth=2; x.stroke(); x.restore(); }
+function drawFlower(x,k,px,py,r){
+  x.save(); x.translate(px,py);
+  if(k==="rose"){ const R=46; x.fillStyle="#B8384F"; x.beginPath(); x.arc(0,0,R,0,Math.PI*2); x.fill(); x.strokeStyle="#7A1E32"; x.lineWidth=5; x.beginPath(); for(let t=0;t<16;t+=0.2){ const rr=4+t*2.6; x.lineTo(Math.cos(t)*rr, Math.sin(t)*rr*.9);} x.stroke(); }
+  else if(k==="sunflower"){ for(let i=0;i<16;i++){ x.save(); x.rotate(i*Math.PI/8); x.beginPath(); x.ellipse(0,-40,13,26,0,0,Math.PI*2); x.fillStyle=i%2?"#E8AE2C":"#F0BE45"; x.fill(); x.restore(); } x.beginPath(); x.arc(0,0,26,0,Math.PI*2); x.fillStyle="#3A2416"; x.fill(); x.fillStyle="#57361F"; for(let i=0;i<18;i++){ x.beginPath(); x.arc((r()-.5)*32,(r()-.5)*32,2.5,0,Math.PI*2); x.fill(); } }
+  else if(k==="daisy"){ for(let i=0;i<12;i++){ x.save(); x.rotate(i*Math.PI/6); x.beginPath(); x.ellipse(0,-26,8,18,0,0,Math.PI*2); x.fillStyle="#FBF8F1"; x.fill(); x.strokeStyle="#E3DACB"; x.lineWidth=1.5; x.stroke(); x.restore(); } x.beginPath(); x.arc(0,0,12,0,Math.PI*2); x.fillStyle="#F1C232"; x.fill(); }
+  else if(k==="tulip"){ x.fillStyle="#E58FA6"; x.beginPath(); x.moveTo(-26,-10); x.quadraticCurveTo(-30,34,0,36); x.quadraticCurveTo(30,34,26,-10); x.lineTo(14,-34); x.lineTo(0,-12); x.lineTo(-14,-34); x.closePath(); x.fill(); x.strokeStyle="#C66C86"; x.lineWidth=3; x.stroke(); }
+  else if(k==="lavender"){ x.fillStyle="#8E3A8C"; for(let i=0;i<9;i++){ x.beginPath(); x.ellipse((i%2?5:-5), -i*13, 9, 8, 0, 0, Math.PI*2); x.fill(); } }
+  else if(k==="babys"){ x.fillStyle="#FFFFFF"; x.strokeStyle="#D9D2C5"; x.lineWidth=1; for(let i=0;i<9;i++){ const a=r()*Math.PI*2, d=r()*30; x.beginPath(); x.arc(Math.cos(a)*d, Math.sin(a)*d, 6, 0, Math.PI*2); x.fill(); x.stroke(); } }
+  x.restore();
+}
+updateBuilder();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawBouquet);
+
+/* ============ 3D hero: yarn ball, gold hook, crochet roses ============ */
+(function hero3D(){
+  const stage = $("#stage");
+  if(!window.THREE) return;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); } catch(e){ return; }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  stage.prepend(renderer.domElement);
+  $("#stageFallback").hidden = true;
+  renderer.domElement.setAttribute("aria-label","Interactive 3D crochet yarn ball. Drag to rotate.");
+  renderer.domElement.setAttribute("role","img");
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(34, 1, .1, 100); cam.position.set(0, .2, 7.2);
+  scene.add(new THREE.HemisphereLight(0xffe9d6, 0x2a0d14, .85));
+  const key = new THREE.DirectionalLight(0xfff1dc, 1.25); key.position.set(3,4,5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xc9a15b, .9); rim.position.set(-4,1,-3); scene.add(rim);
+
+  const world = new THREE.Group(); scene.add(world);
+  const ball = new THREE.Group(); world.add(ball);
+  const R = 1.25;
+  // core
+  ball.add(new THREE.Mesh(new THREE.SphereGeometry(R*.97, 48, 48), new THREE.MeshStandardMaterial({color:0x5c1626, roughness:1})));
+  // wound strands: great circles at random orientations
+  const wineShades = [0x8a2639, 0x7a2034, 0x962d42, 0x6e1c2e, 0x9e3448];
+  const rand = (s=>()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; })(42);
+  for(let i=0;i<64;i++){
+    const axis = new THREE.Vector3(rand()-.5, rand()-.5, rand()-.5).normalize();
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), axis);
+    const rr = R + rand()*0.03;
+    const pts=[]; for(let j=0;j<48;j++){ const t=j/48*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(t)*rr, 0, Math.sin(t)*rr).applyQuaternion(q)); }
+    const curve = new THREE.CatmullRomCurve3(pts, true);
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 96, 0.036, 6, true), new THREE.MeshStandardMaterial({color:wineShades[i%wineShades.length], roughness:.85}));
+    ball.add(mesh);
+  }
+  // loose strand trailing out
+  const tail = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(R*.2,-R*.98,R*.1), new THREE.Vector3(.6,-1.6,.4), new THREE.Vector3(1.4,-1.8,.2), new THREE.Vector3(2.0,-1.3,-.2), new THREE.Vector3(2.3,-.5,.2), new THREE.Vector3(2.1,.2,.6)
+  ]);
+  ball.add(new THREE.Mesh(new THREE.TubeGeometry(tail, 120, 0.04, 8, false), new THREE.MeshStandardMaterial({color:0x8a2639, roughness:.85})));
+  // gold crochet hook
+  const gold = new THREE.MeshStandardMaterial({color:0xc9a15b, metalness:.85, roughness:.28});
+  const hook = new THREE.Group();
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,3.6,20), gold); hook.add(shaft);
+  const grip = new THREE.Mesh(new THREE.BoxGeometry(.16,.9,.06), new THREE.MeshStandardMaterial({color:0xf3e9dc, roughness:.6})); grip.position.y=-1.1; hook.add(grip);
+  const tip = new THREE.Mesh(new THREE.TorusGeometry(.06,.025,10,20,Math.PI*1.2), gold); tip.position.set(.02,1.82,0); tip.rotation.z=Math.PI*.35; hook.add(tip);
+  hook.rotation.set(.2,0,-.75); hook.position.set(.2,.15,.25); ball.add(hook);
+
+  // crochet roses (spiral tubes) orbiting
+  function makeRose(color){
+    const g = new THREE.Group();
+    const pts=[]; const turns=3.2;
+    for(let i=0;i<=220;i++){ const t=i/220; const a=t*turns*Math.PI*2; const rr=.05+t*.34; pts.push(new THREE.Vector3(Math.cos(a)*rr, (1-t)*.22 + Math.sin(a*4)*.02, Math.sin(a)*rr)); }
+    const mat = new THREE.MeshStandardMaterial({color, roughness:.9});
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 260, .06, 8, false), mat));
+    const leafMat = new THREE.MeshStandardMaterial({color:0x4e7a3a, roughness:.9});
+    for(let s=-1;s<=1;s+=2){ const leaf=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12), leafMat); leaf.scale.set(1,.18,.5); leaf.position.set(s*.42,-.06,.05); leaf.rotation.z=s*-.3; g.add(leaf); }
+    return g;
+  }
+  const roses = [
+    {m:makeRose(0xd2557a), r:2.25, a:.4,  y:.9,  s:.9},
+    {m:makeRose(0xb8384f), r:2.1,  a:2.6, y:-.7, s:.75},
+    {m:makeRose(0xf0bfc8), r:2.3,  a:4.4, y:.2,  s:.65}
+  ];
+  roses.forEach(o=>{ o.m.scale.setScalar(o.s); world.add(o.m); });
+
+  // interaction: drag to spin with inertia
+  let rotY=.4, rotX=.15, vY=0, vX=0, dragging=false, lx=0, ly=0, t0=performance.now();
+  const el = renderer.domElement;
+  el.addEventListener("pointerdown", e=>{ dragging=true; lx=e.clientX; ly=e.clientY; el.setPointerCapture(e.pointerId); });
+  el.addEventListener("pointermove", e=>{ if(!dragging) return; vY=(e.clientX-lx)*.008; vX=(e.clientY-ly)*.005; lx=e.clientX; ly=e.clientY; rotY+=vY; rotX=Math.max(-.8,Math.min(.8,rotX+vX)); });
+  const end=()=>{ dragging=false; }; el.addEventListener("pointerup",end); el.addEventListener("pointercancel",end);
+
+  function resize(){ const w=stage.clientWidth, h=stage.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  let visible=true; new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(stage);
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!visible) return;
+    const t=(now-t0)/1000;
+    if(!dragging){ vY*=.95; vX*=.9; rotY+=vY + (reduce?0:.0035); }
+    ball.rotation.y=rotY; ball.rotation.x=rotX;
+    roses.forEach((o,i)=>{ const a=o.a + (reduce?0:t*.18); o.m.position.set(Math.cos(a)*o.r, o.y + (reduce?0:Math.sin(t*1.1+i)*.12), Math.sin(a)*o.r*.55); o.m.rotation.set(.9+Math.sin(t+i)*.1, a*2, .2); });
+    renderer.render(scene,cam);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
