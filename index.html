@@ -13,7 +13,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&text=in%20Rizz&display=swap">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion');try{if(sessionStorage.getItem('tir-curtain')!=='1'){sessionStorage.setItem('tir-curtain','1');document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},3500)}}catch(e){}setTimeout(function(){if(!document.querySelector('.hero.on'))document.documentElement.classList.remove('motion')},3000)}</script>
 <style>
 /* Layout: alternating "velvet" (dark wine) and "paper" (cream) bands, like the feed's moody/airy rhythm; cinematic photo-led hero with velvet-curtain light. */
@@ -35,7 +34,7 @@
   --line-paper:rgba(42,23,25,.14);
   --f-display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --f-script:"Pinyon Script", "Snell Roundhand", cursive;
-  /* one typeface throughout: Bodoni Moda (Pinyon Script is kept only inside the logo wordmark) */
+  /* one typeface throughout: Bodoni Moda, no style switches inside a sentence */
   --f-body:var(--f-display);
   --f-mono:var(--f-display);
   --step--1:.8125rem; --step-0:1rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:2.2rem; --step-4:clamp(2.6rem,5.5vw,4.4rem); --step-5:clamp(3rem,7.5vw,6.2rem);
@@ -57,7 +56,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.05;margin:0;
 h2{font-size:var(--step-4)}
 h3{font-size:var(--step-2)}
 p{margin:0}
-em{font-style:italic}
+em{font-style:normal}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .band{padding-block:clamp(4rem,9vw,7.5rem)}
 .band--paper{background:var(--paper);color:var(--on-paper)}
@@ -91,8 +90,8 @@ em{font-style:italic}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .brand svg{width:40px;height:40px;flex:none}
 .wordmark{display:flex;align-items:baseline;gap:.35rem;white-space:nowrap}
-.wordmark b{font:italic 500 1.45rem/1 var(--f-display);letter-spacing:-.01em}
-.wordmark i{font:400 1.55rem/1 var(--f-script);color:var(--gold);font-style:normal}
+.wordmark b{font:500 1.4rem/1 var(--f-display);letter-spacing:-.01em}
+.wordmark i{font:500 1.4rem/1 var(--f-display);color:var(--gold);font-style:normal}
 .nav{display:flex;gap:1.6rem;align-items:center}
 .nav a{text-decoration:none;font-size:.92rem;color:var(--on-dark-2);transition:color .2s}
 .nav a:hover{color:var(--gold-soft)}
@@ -105,7 +104,7 @@ em{font-style:italic}
   .nav.open{display:flex}
   .nav a{padding:.8rem 0;width:100%;border-bottom:1px solid var(--line-dark);font-size:1rem}
   .menu-btn{display:inline-flex}
-  .wordmark b{font-size:1.2rem}.wordmark i{font-size:1.3rem}
+  .wordmark b,.wordmark i{font-size:1.2rem}
 }
 
 /* hero — cinematic: velvet-curtain light, drifting backdrop, arched product photography */
@@ -126,9 +125,9 @@ em{font-style:italic}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(2rem,5vw,4.5rem);padding-block:clamp(2.5rem,5vw,4rem) clamp(3rem,6vw,4.5rem);width:100%}
 .hero-copy{display:grid;gap:1.5rem;min-width:0;position:relative;z-index:2}
 .hero h1{font-size:clamp(3.1rem,6.8vw,6rem);font-weight:400;line-height:.95;letter-spacing:-.025em}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-.hero h1 .ln > span{display:block}
-.hero h1 em{color:var(--gold-soft);font-weight:400}
+.hero-logo{line-height:0;margin:0}
+.hero-logo svg{width:clamp(150px,17vw,230px);height:auto;aspect-ratio:1;display:block;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.hero-logo::after{content:"";display:block;width:clamp(150px,17vw,230px);height:1px;margin-top:1.6rem;background:linear-gradient(90deg,var(--gold),transparent)}
 .hero .lede{max-width:46ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
 .hero-facts{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:.5rem;padding-top:1.4rem;border-top:1px solid var(--line-dark)}
@@ -150,11 +149,10 @@ em{font-style:italic}
 .scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 /* intro choreography (only when JS + motion allowed) */
-.motion .hero h1 .ln > span{transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.motion .hero .hero-logo{opacity:0;transform:scale(.92);transition:opacity 1.2s ease, transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .motion .hero .eyebrow,.motion .hero .lede,.motion .hero-cta,.motion .hero-facts{opacity:0;transform:translateY(18px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1)}
 .motion .hero .stage{opacity:0;transform:translateY(30px) scale(.97);transition:opacity 1.4s ease, transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.motion .hero.on h1 .ln > span,.motion .hero.on .eyebrow,.motion .hero.on .lede,.motion .hero.on .hero-cta,.motion .hero.on .hero-facts,.motion .hero.on .stage{opacity:1;transform:none}
-.motion .hero.on h1 .ln:nth-child(2) > span{transition-delay:.12s}
+.motion .hero.on .hero-logo,.motion .hero.on .eyebrow,.motion .hero.on .lede,.motion .hero.on .hero-cta,.motion .hero.on .hero-facts,.motion .hero.on .stage{opacity:1;transform:none}
 .motion .hero.on .lede{transition-delay:.35s}.motion .hero.on .hero-cta{transition-delay:.5s}.motion .hero.on .hero-facts{transition-delay:.65s}.motion .hero.on .stage{transition-delay:.2s}
 @media (max-width:900px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr}.stage{max-width:440px}.scroll-cue{display:none}}
 
@@ -384,10 +382,6 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
 @media (max-width:900px){.nav a{font-size:.82rem}.nav a::after{display:none}}
 .hero{margin-top:-68px;padding-top:68px}
 
-/* gold foil type */
-.foil{background:linear-gradient(100deg,#a9792f 0%,#f3dca6 20%,#c9a15b 38%,#fff3d1 50%,#b98b42 64%,#e8cf98 82%,#a9792f 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;padding-right:.1em;animation:sheen 10s ease-in-out infinite}
-@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-
 /* buttons: tracked caps, gold with a light sweep */
 .btn{font:600 .76rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;padding:1.05rem 1.6rem;position:relative;overflow:hidden}
 .btn--sm{font-size:.68rem;padding:.72rem 1.05rem;letter-spacing:.12em}
@@ -428,8 +422,7 @@ h2{font-weight:400;letter-spacing:-.02em}
 .curtain-intro::before,.curtain-intro::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#3a0f19 0 22px,#4A1320 34px,#2c0b13 48px);transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
 .curtain-intro::before{left:0}.curtain-intro::after{right:0}
 .curtain-intro .mark{position:relative;z-index:1;display:grid;justify-items:center;gap:.6rem;transition:opacity .5s ease}
-.curtain-intro svg{width:64px;height:64px}
-.curtain-intro .wordmark b{font-size:1.8rem}.curtain-intro .wordmark i{font-size:2rem}
+.curtain-intro svg{width:120px;height:120px}
 .curtain-intro.open::before{transform:translateX(-101%)}.curtain-intro.open::after{transform:translateX(101%)}
 .curtain-intro.open .mark{opacity:0}
 
@@ -455,7 +448,7 @@ h2{font-weight:400;letter-spacing:-.02em}
   /* hero: tighter, facts in one row, photo composition smaller; ambient motion off to save battery */
   .hero .wrap{gap:1.4rem;padding-block:2rem 2.4rem}
   .hero-copy{gap:1.1rem}
-  .hero h1{font-size:clamp(2.7rem,13vw,3.4rem)}
+  .hero-logo svg,.hero-logo::after{width:120px}
   .hero .lede{font-size:1.02rem}
   .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
   .hero-cta .btn{justify-content:center;padding-inline:.5rem;font-size:.86rem;white-space:nowrap;min-height:48px}
@@ -569,7 +562,7 @@ h2{font-weight:400;letter-spacing:-.02em}
   </div>
 </header>
 
-<div class="curtain-intro" id="curtainIntro" aria-hidden="true"><div class="mark"><svg><use href="#mark"/></svg><span class="wordmark"><b>Tangled</b><i>in Rizz</i></span></div></div>
+<div class="curtain-intro" id="curtainIntro" aria-hidden="true"><div class="mark"><svg><use href="#mark"/></svg></div></div>
 
 <main id="top">
 <section class="hero" aria-label="Introduction">
@@ -581,7 +574,7 @@ h2{font-weight:400;letter-spacing:-.02em}
   <div class="wrap">
     <div class="hero-copy">
       <span class="eyebrow">Handmade crochet · India</span>
-      <h1><span class="ln"><span>Flowers that stay</span></span><span class="ln"><span><em class="foil">forever.</em></span></span></h1>
+      <h1 class="hero-logo"><svg role="img" aria-label="Tangled in Rizz"><use href="#mark"/></svg></h1>
       <p class="lede">Crochet bouquets, keepsakes and little luxuries, stitched by hand one loop at a time. Shop the pieces, pick up a kit to make your own, learn with us online, or tell us what you're dreaming of and we'll make it for you.</p>
       <div class="hero-cta">
         <a class="btn btn--gold" href="#shop">Shop handmade</a>
