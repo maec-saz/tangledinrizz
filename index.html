@@ -13,8 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion');setTimeout(function(){if(!document.querySelector('.hero.on'))document.documentElement.classList.remove('motion')},3000)}</script>
 <style>
-/* Layout: alternating "velvet" (dark wine) and "paper" (cream) bands, like the feed's moody/airy rhythm; one 3D yarn moment in the hero. */
+/* Layout: alternating "velvet" (dark wine) and "paper" (cream) bands, like the feed's moody/airy rhythm; cinematic photo-led hero with velvet-curtain light. */
 :root{
   --ink:#1C1012;       /* wine-black, deepest ground */
   --velvet:#4A1320;    /* brand wine, primary dark band */
@@ -105,11 +106,28 @@ em{font-style:italic}
   .wordmark b{font-size:1.2rem}.wordmark i{font-size:1.3rem}
 }
 
-/* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 40%, #5c1828 0%, var(--velvet) 32%, var(--ink) 78%)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2rem;padding-block:clamp(3rem,7vw,5.5rem)}
+/* hero — cinematic: velvet-curtain light, drifting backdrop, arched product photography */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--ink);min-height:min(100svh - 68px,920px);display:grid;align-items:center}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.hero-bg .bd{position:absolute;inset:-8%;background:url(assets/img/burgundy-set.jpg) center/cover no-repeat;filter:blur(28px) saturate(1.15) brightness(.42);transform:scale(1.08);animation:drift 38s ease-in-out infinite alternate}
+.hero-bg .tint{position:absolute;inset:0;background:radial-gradient(110% 80% at 72% 42%, rgba(122,34,54,.55) 0%, rgba(74,19,32,.72) 38%, rgba(28,16,18,.96) 80%)}
+.hero-bg .curtain{position:absolute;inset:-4% -10%;opacity:.5;mix-blend-mode:soft-light;background:repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 3.5%, rgba(255,220,210,.12) 6%, rgba(0,0,0,.5) 9.5%);animation:sway 16s ease-in-out infinite alternate;transform-origin:50% 0}
+.hero-bg .glow{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(40px);opacity:.55;mix-blend-mode:screen}
+.hero-bg .g1{left:48%;top:-14%;background:radial-gradient(circle, rgba(201,161,91,.42), transparent 62%);animation:float1 22s ease-in-out infinite alternate}
+.hero-bg .g2{left:-12%;bottom:-24%;background:radial-gradient(circle, rgba(232,189,180,.22), transparent 60%);animation:float2 28s ease-in-out infinite alternate}
+.hero-bg .grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-bg .vig{position:absolute;inset:0;background:linear-gradient(180deg, rgba(28,16,18,.55), transparent 22%, transparent 70%, var(--ink))}
+@keyframes drift{0%{transform:scale(1.08) translate3d(-2%,-1%,0)}100%{transform:scale(1.18) translate3d(2%,1.5%,0)}}
+@keyframes sway{0%{transform:skewX(-2deg) translateX(-1.5%)}100%{transform:skewX(2deg) translateX(1.5%)}}
+@keyframes float1{to{transform:translate3d(-14vw,10vh,0) scale(1.15)}}
+@keyframes float2{to{transform:translate3d(12vw,-8vh,0) scale(.9)}}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(2rem,5vw,4.5rem);padding-block:clamp(2.5rem,5vw,4rem) clamp(3rem,6vw,4.5rem);width:100%}
 .hero-copy{display:grid;gap:1.5rem;min-width:0;position:relative;z-index:2}
-.hero h1{font-size:var(--step-5);font-weight:400;line-height:.98}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:.8rem}
+.hero .eyebrow::before{content:"";width:2.4rem;height:1px;background:currentColor;opacity:.7}
+.hero h1{font-size:clamp(3.1rem,6.8vw,6rem);font-weight:400;line-height:.95;letter-spacing:-.025em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .ln > span{display:block}
 .hero h1 em{color:var(--gold-soft);font-weight:400}
 .hero .lede{max-width:46ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
@@ -117,16 +135,31 @@ em{font-style:italic}
 .hero-facts div{display:grid;gap:.25rem}
 .hero-facts b{font:500 var(--step-2)/1 var(--f-display)}
 .hero-facts span{font:400 .78rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2)}
-.stage{position:relative;aspect-ratio:1/1;max-width:100%;min-width:0}
-.stage canvas{width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:pan-y}
-.stage canvas:active{cursor:grabbing}
-.stage-fallback{position:absolute;inset:8%;border-radius:50% 50% 18px 18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.stage-fallback img{width:100%;height:100%;object-fit:cover}
-.stage-hint{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font:400 .72rem/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-2);white-space:nowrap;pointer-events:none}
-.stage-tag{position:absolute;top:10%;right:2%;background:var(--paper);color:var(--on-paper);border-radius:10px;padding:.7rem .9rem;display:grid;gap:.2rem;box-shadow:0 14px 40px rgba(0,0,0,.35);transform:rotate(3deg)}
+/* the photo composition */
+.stage{position:relative;min-width:0;aspect-ratio:4/5;max-height:76svh;justify-self:center;width:100%;max-width:520px}
+.stage .arch{position:absolute;inset:0 6% 0 10%;border-radius:999px 999px 22px 22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(201,161,91,.28);background:var(--velvet)}
+.stage .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.06);animation:kb 24s ease-in-out infinite alternate}
+.stage .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 55%, rgba(28,16,18,.55)),radial-gradient(80% 50% at 50% 0%, rgba(255,230,200,.16), transparent 70%);pointer-events:none}
+@keyframes kb{to{transform:scale(1.16) translate3d(0,-2%,0)}}
+.stage .ring{position:absolute;inset:-3% 2% -3% 6%;border:1px solid rgba(201,161,91,.35);border-radius:999px 999px 28px 28px;pointer-events:none}
+.stage .polaroid{position:absolute;left:-4%;bottom:7%;width:38%;aspect-ratio:4/5;background:var(--paper);padding:6px 6px 26px;border-radius:6px;box-shadow:0 24px 50px rgba(0,0,0,.5);transform:rotate(-7deg)}
+.stage .polaroid img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.stage .polaroid span{position:absolute;left:0;right:0;bottom:5px;text-align:center;font:400 1.15rem/1 var(--f-script);color:var(--wine)}
+.stage-tag{position:absolute;top:12%;right:-2%;background:rgba(243,233,220,.94);color:var(--on-paper);border-radius:12px;padding:.75rem .95rem;display:grid;gap:.25rem;box-shadow:0 14px 40px rgba(0,0,0,.35);transform:rotate(3deg);backdrop-filter:blur(6px)}
 .stage-tag b{font:italic 500 1.05rem/1.1 var(--f-display)}
-.stage-tag span{font:400 .72rem/1 var(--f-mono);color:var(--on-paper-2)}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:520px;width:100%;justify-self:center}}
+.stage-tag span{font:400 .72rem/1 var(--f-mono);color:var(--on-paper-2);letter-spacing:.04em}
+.stage [data-depth]{will-change:transform}
+.scroll-cue{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);display:grid;justify-items:center;gap:.5rem;font:400 .66rem/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-2);text-decoration:none}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* intro choreography (only when JS + motion allowed) */
+.motion .hero h1 .ln > span{transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.motion .hero .eyebrow,.motion .hero .lede,.motion .hero-cta,.motion .hero-facts{opacity:0;transform:translateY(18px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1)}
+.motion .hero .stage{opacity:0;transform:translateY(30px) scale(.97);transition:opacity 1.4s ease, transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.motion .hero.on h1 .ln > span,.motion .hero.on .eyebrow,.motion .hero.on .lede,.motion .hero.on .hero-cta,.motion .hero.on .hero-facts,.motion .hero.on .stage{opacity:1;transform:none}
+.motion .hero.on h1 .ln:nth-child(2) > span{transition-delay:.12s}
+.motion .hero.on .lede{transition-delay:.35s}.motion .hero.on .hero-cta{transition-delay:.5s}.motion .hero.on .hero-facts{transition-delay:.65s}.motion .hero.on .stage{transition-delay:.2s}
+@media (max-width:900px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr}.stage{max-width:440px}.scroll-cue{display:none}}
 
 /* marquee */
 .ticker{background:var(--gold);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:1px solid rgba(0,0,0,.15)}
@@ -134,18 +167,28 @@ em{font-style:italic}
 .ticker-track span::after{content:"✿";margin-left:2.5rem;font-style:normal;font-size:.9rem;opacity:.7}
 @keyframes tick{to{transform:translateX(-50%)}}
 
-/* four ways */
-.ways{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-paper)}
-.way{padding:1.8rem 1.4rem 1.8rem 0;display:grid;gap:.8rem;align-content:start;border-right:1px solid var(--line-paper);min-width:0}
-.way + .way{padding-left:1.4rem}
-.way:last-child{border-right:0}
-.way svg{width:36px;height:36px;color:var(--wine)}
-.way h3{font-size:1.55rem}
-.way p{color:var(--on-paper-2);font-size:.95rem}
-.way a{font:500 .82rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--wine);text-decoration:none;margin-top:.4rem}
-.way a:hover{text-decoration:underline}
-@media (max-width:900px){.ways{grid-template-columns:1fr 1fr}.way:nth-child(2){border-right:0}.way:nth-child(3){padding-left:0}.way:nth-child(n+3){border-top:1px solid var(--line-paper)}}
-@media (max-width:520px){.ways{grid-template-columns:1fr}.way,.way + .way{padding-left:0;border-right:0}.way + .way{border-top:1px solid var(--line-paper)}}
+/* four ways — arched photo cards with numbered captions */
+.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.9rem,1.6vw,1.4rem)}
+.way{position:relative;display:grid;align-content:end;min-width:0;aspect-ratio:3/4.4;border-radius:999px 999px 18px 18px;overflow:hidden;text-decoration:none;color:var(--on-dark);background:var(--ink);isolation:isolate;box-shadow:0 18px 40px rgba(42,23,25,.18)}
+.way img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.8,.2,1), filter .8s ease;filter:saturate(.95) brightness(.92)}
+.way::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg, rgba(28,16,18,0) 30%, rgba(28,16,18,.55) 58%, rgba(28,16,18,.94));transition:opacity .6s}
+.way-body{display:grid;gap:.55rem;padding:1.3rem 1.25rem 1.35rem}
+.way .num{font:500 .72rem/1 var(--f-mono);letter-spacing:.2em;color:var(--gold)}
+.way h3{font-size:clamp(1.35rem,2vw,1.7rem);font-weight:400}
+.way h3 em{color:var(--gold-soft)}
+.way p{color:var(--on-dark-2);font-size:.9rem;line-height:1.5;max-height:0;opacity:0;overflow:hidden;transition:max-height .7s cubic-bezier(.2,.8,.2,1), opacity .5s ease}
+.way .go{display:flex;align-items:center;gap:.6rem;font:500 .74rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin-top:.3rem}
+.way .go::before{content:"";height:1px;width:1.4rem;background:currentColor;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.way:hover img,.way:focus-visible img{transform:scale(1.12);filter:saturate(1.05) brightness(.8)}
+.way:hover p,.way:focus-visible p{max-height:8em;opacity:1}
+.way:hover .go::before,.way:focus-visible .go::before{width:2.8rem}
+.way:focus-visible{outline-offset:4px}
+@media (hover:none){.way p{max-height:none;opacity:1}}
+@media (max-width:900px){.ways{grid-template-columns:1fr 1fr}.way{aspect-ratio:4/5}}
+/* scroll reveals (applied only when JS + motion allowed) */
+.motion [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity 1s ease, transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.motion [data-reveal="clip"]{opacity:1;transform:none;clip-path:inset(12% 0 0 0 round 18px);transition:clip-path 1.3s cubic-bezier(.2,.8,.2,1)}
+.motion [data-reveal].in{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 0)}
 
 /* shop */
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
@@ -357,26 +400,32 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
   .section-head{margin-bottom:1.8rem}
 }
 @media (max-width:600px){
-  /* hero: tighter, facts in one row, 3D object smaller and higher */
-  .hero .wrap{gap:.5rem;padding-block:2rem 1rem}
+  /* hero: tighter, facts in one row, photo composition smaller; ambient motion off to save battery */
+  .hero .wrap{gap:1.4rem;padding-block:2rem 2.4rem}
   .hero-copy{gap:1.1rem}
+  .hero h1{font-size:clamp(2.7rem,13vw,3.4rem)}
   .hero .lede{font-size:1.02rem}
   .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
   .hero-cta .btn{justify-content:center;padding-inline:.5rem;font-size:.86rem;white-space:nowrap;min-height:48px}
   .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;padding-top:1rem}
   .hero-facts b{font-size:1.15rem}
   .hero-facts span{font-size:.62rem}
-  .stage{max-width:340px;margin-top:-.5rem}
-  .stage-tag{top:6%;right:0;padding:.5rem .7rem}
+  .hero-bg .bd,.hero-bg .curtain,.hero-bg .glow{animation:none}
+  .hero-bg .bd{filter:blur(18px) brightness(.4)}
+  .hero-bg .glow{display:none}
+  .stage{max-width:300px;width:84%}
+  .stage .polaroid{left:-8%;width:40%}
+  .stage-tag{top:8%;right:-6%;padding:.5rem .7rem}
   .stage-tag b{font-size:.9rem}
 
   /* four ways: compact 2×2 tiles */
-  .ways{grid-template-columns:1fr 1fr;gap:.6rem;border:0}
-  .ways .way,.ways .way + .way{padding:1rem;border:1px solid var(--line-paper);border-radius:12px;gap:.45rem}
+  .ways{grid-template-columns:1fr 1fr;gap:.6rem}
+  .way{aspect-ratio:3/4;border-radius:999px 999px 12px 12px}
+  .way-body{padding:.85rem .8rem .9rem;gap:.35rem}
   .way p{display:none}
-  .way h3{font-size:1.15rem}
-  .way svg{width:28px;height:28px}
-  .way a{font-size:.68rem;letter-spacing:.06em;margin-top:.2rem}
+  .way h3{font-size:1.08rem}
+  .way .go{font-size:.62rem;letter-spacing:.06em}
+  .way .go::before{display:none}
 
   /* shop filters: one swipeable row */
   .filters{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));padding-bottom:.3rem;scrollbar-width:none}
@@ -469,10 +518,15 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
 
 <main id="top">
 <section class="hero" aria-label="Introduction">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="bd"></div><div class="tint"></div><div class="curtain"></div>
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="grain"></div><div class="vig"></div>
+  </div>
   <div class="wrap">
     <div class="hero-copy">
       <span class="eyebrow">Handmade crochet · India</span>
-      <h1>Flowers that stay <em>forever.</em></h1>
+      <h1><span class="ln"><span>Flowers that stay</span></span><span class="ln"><span><em>forever.</em></span></span></h1>
       <p class="lede">Crochet bouquets, keepsakes and little luxuries, stitched by hand one loop at a time. Shop the pieces, pick up a kit to make your own, learn with us online, or tell us what you're dreaming of and we'll make it for you.</p>
       <div class="hero-cta">
         <a class="btn btn--gold" href="#shop">Shop handmade</a>
@@ -485,11 +539,13 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
       </div>
     </div>
     <div class="stage" id="stage">
-      <div class="stage-fallback" id="stageFallback"><img src="assets/img/bouquet.jpg" alt="Crochet forever-flower bouquet in ivory and gold wrap"></div>
-      <div class="stage-tag" aria-hidden="true"><b>Wine Rose</b><span>milk cotton · 4 ply</span></div>
-      <span class="stage-hint">Drag to spin the yarn</span>
+      <div class="ring" data-depth="-0.4" aria-hidden="true"></div>
+      <div class="arch" data-depth="0.25"><img src="assets/img/bouquet.jpg" alt="Crochet forever-flower bouquet in ivory and gold wrap" fetchpriority="high"></div>
+      <div class="polaroid" data-depth="0.9" aria-hidden="true"><img src="assets/img/rose-keychain.jpg" alt=""><span>stays forever</span></div>
+      <div class="stage-tag" data-depth="1.3" aria-hidden="true"><b>Grand Forever Bouquet</b><span id="heroPrice">Best-seller</span></div>
     </div>
   </div>
+  <a class="scroll-cue" href="#ways" aria-label="Scroll to the four ways to shop"><i></i>Scroll</a>
 </section>
 
 <div class="ticker" aria-hidden="true">
@@ -499,44 +555,45 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
   </div>
 </div>
 
-<section class="band band--paper" aria-labelledby="ways-h">
+<section class="band band--paper" id="ways" aria-labelledby="ways-h">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <span class="eyebrow">Four ways to get tangled</span>
       <h2 id="ways-h">Buy it, make it, learn it, <em>or dream it up.</em></h2>
     </div>
     <div class="ways">
-      <div class="way">
-        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 21c-5 0-8-3-8-7 0-3 2-5 5-5 2 0 3 1 3 3"/><path d="M18 12c0-2 1-3 3-3 3 0 5 2 5 5 0 4-3 7-8 7"/><circle cx="18" cy="14" r="2.4"/><path d="M18 21v11M18 27c-3 0-5-2-6-4M18 25c3 0 5-2 6-4"/></svg>
-        <h3>Handmade pieces</h3>
+      <a class="way" href="#shop" data-reveal style="--d:0s">
+        <img src="assets/img/burgundy-set.jpg" alt="" loading="lazy" style="object-position:62% 50%">
+        <div class="way-body"><span class="num">01 · Shop</span><h3>Handmade <em>pieces</em></h3>
         <p>Forever-flower bouquets, keychains, phone covers, bags, bookmarks and nursery sets. Ready to gift.</p>
-        <a href="#shop">Shop the pieces →</a>
-      </div>
-      <div class="way">
-        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="12" width="26" height="18" rx="2"/><path d="M5 17h26M15 12v-3a3 3 0 0 1 6 0v3"/><circle cx="12" cy="24" r="2.5"/><path d="M19 22l8 5"/></svg>
-        <h3>Kits &amp; materials</h3>
+        <span class="go">Shop the pieces</span></div>
+      </a>
+      <a class="way" href="#kits" data-reveal style="--d:.1s">
+        <img src="assets/img/kit.jpg" alt="" loading="lazy">
+        <div class="way-body"><span class="num">02 · Make</span><h3>Kits &amp; <em>materials</em></h3>
         <p>Everything in one box: yarn, hook, markers, stems and a step-by-step pattern. Plus yarn and tools by the piece.</p>
-        <a href="#kits">See kits &amp; yarn →</a>
-      </div>
-      <div class="way">
-        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="7" width="28" height="18" rx="2"/><path d="M15 12l6 4-6 4z"/><path d="M12 30h12"/></svg>
-        <h3>Online classes</h3>
+        <span class="go">See kits &amp; yarn</span></div>
+      </a>
+      <a class="way" href="#learn" data-reveal style="--d:.2s">
+        <img src="assets/img/course.jpg" alt="" loading="lazy" style="object-position:40% 50%">
+        <div class="way-body"><span class="num">03 · Learn</span><h3>Online <em>classes</em></h3>
         <p>Recorded lessons you can pause and replay, plus live Sunday help. From your first chain to your first bouquet.</p>
-        <a href="#learn">Start learning →</a>
-      </div>
-      <div class="way">
-        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 29l4-1 15-15-3-3-15 15z"/><path d="M21 12l3 3"/><path d="M22 6c4 0 8 4 8 8"/></svg>
-        <h3>Custom orders</h3>
+        <span class="go">Start learning</span></div>
+      </a>
+      <a class="way" href="#custom" data-reveal style="--d:.3s">
+        <img src="assets/img/custom-dolls.jpg" alt="" loading="lazy">
+        <div class="way-body"><span class="num">04 · Dream</span><h3>Custom <em>orders</em></h3>
         <p>Your colours, your flowers, your idea. Wedding favours, portrait dolls, name charms, corporate gifting.</p>
-        <a href="#custom">Request a custom piece →</a>
-      </div>
+        <span class="go">Request a custom piece</span></div>
+      </a>
     </div>
   </div>
 </section>
 
+
 <section class="band band--ink" id="shop" aria-labelledby="shop-h">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <span class="eyebrow">The shop</span>
       <h2 id="shop-h">Small things, <em>made slowly.</em></h2>
       <p class="lede">Every piece is crocheted by hand after you order, so no two are exactly alike. Most ship within 5–7 days.</p>
@@ -549,7 +606,7 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
 
 <section class="band band--paper" id="kits" aria-labelledby="kits-h">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <span class="eyebrow">DIY kits &amp; materials</span>
       <h2 id="kits-h">Make your own <em>forever flowers.</em></h2>
       <p class="lede">Each kit has everything you need to finish the project, with a printed pattern and a QR code that opens the matching video lesson.</p>
@@ -614,7 +671,7 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
 
 <section class="band band--velvet" id="custom" aria-labelledby="custom-h">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <span class="eyebrow">Custom orders</span>
       <h2 id="custom-h">Tell us the idea. <em>We'll untangle it.</em></h2>
       <p class="lede">Bouquets in your wedding colours, a doll of you and your dog, keychains with initials, return gifts for 80 guests. If it can be crocheted, we'll make it.</p>
@@ -681,7 +738,7 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
 <section class="band band--paper" id="story" aria-labelledby="story-h">
   <div class="wrap">
     <div class="story">
-      <img src="assets/img/rose-keychain.jpg" alt="Hand holding a deep red crochet rose keychain against palm leaves" style="border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%">
+      <img data-reveal="clip" src="assets/img/rose-keychain.jpg" alt="Hand holding a deep red crochet rose keychain against palm leaves" style="border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%">
       <div class="story-col">
         <span class="eyebrow">Our story</span>
         <h2 id="story-h" class="visually-hidden" style="position:absolute;clip:rect(0 0 0 0)">Our story</h2>
@@ -697,7 +754,7 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
         </div>
       </div>
     </div>
-    <div class="mosaic" aria-label="From our Instagram">
+    <div class="mosaic" data-reveal aria-label="From our Instagram">
       <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/bouquet.jpg" alt="Forever bouquet against a brick wall" loading="lazy"></a>
       <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/burgundy-set.jpg" alt="Wine phone cover, pouch and cherry keychain" loading="lazy"></a>
       <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/nursery.jpg" alt="Crochet nursery mobile, baby sweater and booties" loading="lazy"></a>
@@ -783,7 +840,6 @@ footer.site{background:var(--ink);border-top:1px solid var(--line-dark);padding-
 </div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ============ CONFIG: edit these ============ */
 const CONFIG = {
@@ -1110,96 +1166,26 @@ function drawFlower(x,k,px,py,r){
 updateBuilder();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawBouquet);
 
-/* ============ 3D hero: yarn ball, gold hook, crochet roses ============ */
-(function hero3D(){
-  const stage = $("#stage");
-  if(!window.THREE) return;
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); } catch(e){ return; }
+/* ============ cinematic motion: hero intro, pointer/scroll parallax, scroll reveals ============ */
+(function motion(){
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const small = matchMedia("(max-width: 600px)").matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  stage.prepend(renderer.domElement);
-  $("#stageFallback").hidden = true;
-  renderer.domElement.setAttribute("aria-label","Interactive 3D crochet yarn ball. Drag to rotate.");
-  renderer.domElement.setAttribute("role","img");
-
-  const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(34, 1, .1, 100); cam.position.set(0, .2, 7.2);
-  scene.add(new THREE.HemisphereLight(0xffe9d6, 0x2a0d14, .85));
-  const key = new THREE.DirectionalLight(0xfff1dc, 1.25); key.position.set(3,4,5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xc9a15b, .9); rim.position.set(-4,1,-3); scene.add(rim);
-
-  const world = new THREE.Group(); scene.add(world);
-  const ball = new THREE.Group(); world.add(ball);
-  const R = 1.25;
-  // core
-  ball.add(new THREE.Mesh(new THREE.SphereGeometry(R*.97, 48, 48), new THREE.MeshStandardMaterial({color:0x5c1626, roughness:1})));
-  // wound strands: great circles at random orientations
-  const wineShades = [0x8a2639, 0x7a2034, 0x962d42, 0x6e1c2e, 0x9e3448];
-  const rand = (s=>()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; })(42);
-  for(let i=0;i<(small?40:64);i++){
-    const axis = new THREE.Vector3(rand()-.5, rand()-.5, rand()-.5).normalize();
-    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), axis);
-    const rr = R + rand()*0.03;
-    const pts=[]; for(let j=0;j<48;j++){ const t=j/48*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(t)*rr, 0, Math.sin(t)*rr).applyQuaternion(q)); }
-    const curve = new THREE.CatmullRomCurve3(pts, true);
-    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, small?64:96, small?0.042:0.036, 6, true), new THREE.MeshStandardMaterial({color:wineShades[i%wineShades.length], roughness:.85}));
-    ball.add(mesh);
-  }
-  // loose strand trailing out
-  const tail = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(R*.2,-R*.98,R*.1), new THREE.Vector3(.6,-1.6,.4), new THREE.Vector3(1.4,-1.8,.2), new THREE.Vector3(2.0,-1.3,-.2), new THREE.Vector3(2.3,-.5,.2), new THREE.Vector3(2.1,.2,.6)
-  ]);
-  ball.add(new THREE.Mesh(new THREE.TubeGeometry(tail, 120, 0.04, 8, false), new THREE.MeshStandardMaterial({color:0x8a2639, roughness:.85})));
-  // gold crochet hook
-  const gold = new THREE.MeshStandardMaterial({color:0xc9a15b, metalness:.85, roughness:.28});
-  const hook = new THREE.Group();
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,3.6,20), gold); hook.add(shaft);
-  const grip = new THREE.Mesh(new THREE.BoxGeometry(.16,.9,.06), new THREE.MeshStandardMaterial({color:0xf3e9dc, roughness:.6})); grip.position.y=-1.1; hook.add(grip);
-  const tip = new THREE.Mesh(new THREE.TorusGeometry(.06,.025,10,20,Math.PI*1.2), gold); tip.position.set(.02,1.82,0); tip.rotation.z=Math.PI*.35; hook.add(tip);
-  hook.rotation.set(.2,0,-.75); hook.position.set(.2,.15,.25); ball.add(hook);
-
-  // crochet roses (spiral tubes) orbiting
-  function makeRose(color){
-    const g = new THREE.Group();
-    const pts=[]; const turns=3.2;
-    for(let i=0;i<=220;i++){ const t=i/220; const a=t*turns*Math.PI*2; const rr=.05+t*.34; pts.push(new THREE.Vector3(Math.cos(a)*rr, (1-t)*.22 + Math.sin(a*4)*.02, Math.sin(a)*rr)); }
-    const mat = new THREE.MeshStandardMaterial({color, roughness:.9});
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 260, .06, 8, false), mat));
-    const leafMat = new THREE.MeshStandardMaterial({color:0x4e7a3a, roughness:.9});
-    for(let s=-1;s<=1;s+=2){ const leaf=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12), leafMat); leaf.scale.set(1,.18,.5); leaf.position.set(s*.42,-.06,.05); leaf.rotation.z=s*-.3; g.add(leaf); }
-    return g;
-  }
-  const roses = [
-    {m:makeRose(0xd2557a), r:2.25, a:.4,  y:.9,  s:.9},
-    {m:makeRose(0xb8384f), r:2.1,  a:2.6, y:-.7, s:.75},
-    {m:makeRose(0xf0bfc8), r:2.3,  a:4.4, y:.2,  s:.65}
-  ];
-  roses.forEach(o=>{ o.m.scale.setScalar(o.s); world.add(o.m); });
-
-  // interaction: drag to spin with inertia
-  let rotY=.4, rotX=.15, vY=0, vX=0, dragging=false, lx=0, ly=0, t0=performance.now();
-  const el = renderer.domElement;
-  el.addEventListener("pointerdown", e=>{ dragging=true; lx=e.clientX; ly=e.clientY; el.setPointerCapture(e.pointerId); });
-  el.addEventListener("pointermove", e=>{ if(!dragging) return; vY=(e.clientX-lx)*.008; vX=(e.clientY-ly)*.005; lx=e.clientX; ly=e.clientY; rotY+=vY; rotX=Math.max(-.8,Math.min(.8,rotX+vX)); });
-  const end=()=>{ dragging=false; }; el.addEventListener("pointerup",end); el.addEventListener("pointercancel",end);
-
-  function resize(){ const w=stage.clientWidth, h=stage.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
-  new ResizeObserver(resize).observe(stage); resize();
-
-  let visible=true; new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(stage);
-  function frame(now){
-    requestAnimationFrame(frame);
-    if(!visible) return;
-    const t=(now-t0)/1000;
-    if(!dragging){ vY*=.95; vX*=.9; rotY+=vY + (reduce?0:.0035); }
-    ball.rotation.y=rotY; ball.rotation.x=rotX;
-    roses.forEach((o,i)=>{ const a=o.a + (reduce?0:t*.18); o.m.position.set(Math.cos(a)*o.r, o.y + (reduce?0:Math.sin(t*1.1+i)*.12), Math.sin(a)*o.r*.55); o.m.rotation.set(.9+Math.sin(t+i)*.1, a*2, .2); });
-    renderer.render(scene,cam);
-  }
-  requestAnimationFrame(frame);
+  const hero = document.querySelector(".hero");
+  const grand = PRODUCTS.find(p=>p.id==="p-grand"); if(grand && $("#heroPrice")) $("#heroPrice").textContent = `${grand.badge||"Handmade"} · ${inr(grand.price)}`;
+  if(reduce || !("IntersectionObserver" in window)){ document.documentElement.classList.remove("motion"); return; }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add("on")));
+  // scroll reveals
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  document.querySelectorAll("[data-reveal]").forEach(el=>io.observe(el));
+  // parallax: desktop with a fine pointer only (phones keep the composition still)
+  if(!matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches) return;
+  const layers=[...hero.querySelectorAll("[data-depth]")]; let mx=0,my=0,cx=0,cy=0,sy=0,raf=0,inView=true;
+  new IntersectionObserver(es=>{ inView=es[0].isIntersecting; if(inView) tick(); }).observe(hero);
+  hero.addEventListener("pointermove",e=>{ const r=hero.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5; tick(); });
+  addEventListener("scroll",()=>{ sy=scrollY; tick(); },{passive:true});
+  function tick(){ if(!raf && inView) raf=requestAnimationFrame(step); }
+  function step(){ raf=0; cx+=(mx-cx)*.08; cy+=(my-cy)*.08;
+    layers.forEach(l=>{ const d=+l.dataset.depth; l.style.transform=`translate3d(${cx*d*-26}px,${cy*d*-20 - sy*d*.12}px,0)${l.classList.contains("polaroid")?" rotate(-7deg)":l.classList.contains("stage-tag")?" rotate(3deg)":""}`; });
+    if(Math.abs(mx-cx)>.001||Math.abs(my-cy)>.001) tick(); }
 })();
 </script>
 </body>
