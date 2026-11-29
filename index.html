@@ -12,7 +12,8 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&text=in%20Rizz&display=swap">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion');try{if(sessionStorage.getItem('tir-curtain')!=='1'){sessionStorage.setItem('tir-curtain','1');document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},3500)}}catch(e){}setTimeout(function(){if(!document.querySelector('.hero.on'))document.documentElement.classList.remove('motion')},3000)}</script>
 <style>
 /* Layout: alternating "velvet" (dark wine) and "paper" (cream) bands, like the feed's moody/airy rhythm; cinematic photo-led hero with velvet-curtain light. */
@@ -34,8 +35,9 @@
   --line-paper:rgba(42,23,25,.14);
   --f-display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --f-script:"Pinyon Script", "Snell Roundhand", cursive;
-  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono:"DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* one typeface throughout: Bodoni Moda (Pinyon Script is kept only inside the logo wordmark) */
+  --f-body:var(--f-display);
+  --f-mono:var(--f-display);
   --step--1:.8125rem; --step-0:1rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:2.2rem; --step-4:clamp(2.6rem,5.5vw,4.4rem); --step-5:clamp(3rem,7.5vw,6.2rem);
   --radius:14px;
   --wrap:1180px;
@@ -45,7 +47,7 @@
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--ink);color:var(--on-dark);font:400 var(--step-0)/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--ink);color:var(--on-dark);font:400 1.06rem/1.65 var(--f-body);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -339,7 +341,7 @@ form.custom{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .story blockquote{margin:0;font:italic 400 clamp(1.7rem,3.4vw,2.6rem)/1.2 var(--f-display)}
 .story blockquote span{color:var(--wine)}
 .story p{color:var(--on-paper-2);max-width:56ch}
-.story .sig{font:400 2.2rem/1 var(--f-script);color:var(--wine)}
+.story .sig{font:italic 400 1.7rem/1 var(--f-display);color:var(--wine)}
 .story-col{display:grid;gap:1.3rem}
 .promises{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.5rem;margin-top:.5rem}
 .promises div{display:grid;gap:.2rem;padding-top:.8rem;border-top:1px solid var(--line-paper)}
