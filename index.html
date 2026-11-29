@@ -33,7 +33,6 @@
   --line-dark:rgba(243,233,220,.16);
   --line-paper:rgba(42,23,25,.14);
   --f-display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-  --f-script:"Pinyon Script", "Snell Roundhand", cursive;
   /* one typeface throughout: Bodoni Moda, no style switches inside a sentence */
   --f-body:var(--f-display);
   --f-mono:var(--f-display);
@@ -90,9 +89,7 @@ em{font-style:normal}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .brand svg{width:40px;height:40px;flex:none}
 .top .brand svg{width:46px;height:46px}
-.wordmark{display:flex;align-items:baseline;gap:.35rem;white-space:nowrap}
-.wordmark b{font:500 1.4rem/1 var(--f-display);letter-spacing:-.01em}
-.wordmark i{font:500 1.4rem/1 var(--f-display);color:var(--gold);font-style:normal}
+.foot .brand svg{width:60px;height:60px}
 .nav{display:flex;gap:1.6rem;align-items:center}
 .nav a{text-decoration:none;font-size:.92rem;color:var(--on-dark-2);transition:color .2s}
 .nav a:hover{color:var(--gold-soft)}
@@ -105,7 +102,6 @@ em{font-style:normal}
   .nav.open{display:flex}
   .nav a{padding:.8rem 0;width:100%;border-bottom:1px solid var(--line-dark);font-size:1rem}
   .menu-btn{display:inline-flex}
-  .wordmark b,.wordmark i{font-size:1.2rem}
 }
 
 /* hero — cinematic: velvet-curtain light, drifting backdrop, arched product photography */
@@ -834,7 +830,6 @@ h2{font-weight:400;letter-spacing:-.02em}
       <div>
         <a class="brand" href="#top" aria-label="Tangled in Rizz, back to top">
           <svg aria-hidden="true"><use href="#mark"/></svg>
-          <span class="wordmark"><b>Tangled</b><i>in Rizz</i></span>
         </a>
         <p>Handmade crochet forever flowers, keepsakes, kits and classes. Made in India, one loop at a time.</p>
       </div>
