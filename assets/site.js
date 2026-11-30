@@ -18,8 +18,6 @@ const PRODUCTS = [
   {id:"p-tote",   name:"Berry Granny Tote", cat:"Bags", price:1499, img:"tote-hat.jpg", pos:"30% 45%", note:"Raspberry, mustard and sage squares. Fits a laptop."},
   {id:"p-sunbm",  name:"Sunflower Bookmark", cat:"Bookmarks", price:179, img:"bag-bookmarks.jpg", pos:"75% 25%", note:"A sunflower on a stem that sits on the page."},
   {id:"p-braid",  name:"Braided Bookmark with Blossom", cat:"Bookmarks", price:149, img:"bag-bookmarks.jpg", pos:"80% 80%", note:"Forest-green braid with a little pink flower. Popular for the Quran and journals."},
-  {id:"p-mobile", name:"Moon & Clouds Nursery Mobile", cat:"Baby & Nursery", price:1899, img:"nursery.jpg", pos:"50% 20%", note:"Fluffy moon, clouds and stars on a wooden hoop."},
-  {id:"p-sweater",name:"Little Hearts Baby Sweater", cat:"Baby & Nursery", price:1299, img:"nursery.jpg", pos:"25% 80%", note:"Soft milk cotton, 0–24 months. Choose size at checkout."}
 ];
 const FLOWERS = [
   {k:"rose",      name:"Rolled rose",     price:149, color:"#C2465E"},
@@ -90,10 +88,15 @@ renderFilters(); renderProducts();
 /* ============ home: shop-by-category bubbles ============ */
 (function cats(){
   const host=$("#catBubbles"); if(!host) return;
-  const IMG={"Bouquets":["bouquet.jpg","50% 40%"],"Keychains":["rose-keychain.jpg","50% 60%"],"Covers & Pouches":["burgundy-set.jpg","30% 50%"],"Bags":["tote-hat.jpg","30% 45%"],"Bookmarks":["bag-bookmarks.jpg","75% 30%"],"Baby & Nursery":["nursery.jpg","50% 25%"]};
+  const IMG={"Bouquets":["bouquet.jpg","50% 40%"],"Keychains":["rose-keychain.jpg","50% 60%"],"Covers & Pouches":["burgundy-set.jpg","30% 50%"],"Bags":["tote-hat.jpg","30% 45%"],"Bookmarks":["bag-bookmarks.jpg","75% 30%"]};
   const cats=[...new Set(PRODUCTS.map(p=>p.cat))];
   host.insertAdjacentHTML("afterbegin", cats.map(c=>{ const from=Math.min(...PRODUCTS.filter(p=>p.cat===c).map(p=>p.price)); const im=IMG[c]||[PRODUCTS.find(p=>p.cat===c).img,"50% 50%"];
     return `<a class="cat" href="shop.html?cat=${encodeURIComponent(c)}"><span class="bub"><img src="assets/img/${im[0]}" alt="" loading="lazy" style="object-position:${im[1]}"></span><b>${c}</b><small>From ${inr(from)}</small></a>`; }).join(""));
+  // scrolling ribbon: a second, hidden copy of the items makes the loop seamless
+  const clone=document.createElement("div"); clone.className="cat-set"; clone.setAttribute("aria-hidden","true"); clone.inert=true;
+  clone.innerHTML=host.innerHTML; clone.querySelectorAll("a").forEach(a=>a.tabIndex=-1);
+  const first=document.createElement("div"); first.className="cat-set"; while(host.firstChild) first.appendChild(host.firstChild);
+  host.append(first, clone);
 })();
 
 /* ============ custom: builder / request tabs ============ */

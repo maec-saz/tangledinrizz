@@ -483,3 +483,28 @@ footer.site{background:var(--plum);color:var(--cream);padding-block:3.5rem 2.5re
 .cta-band .section-head{margin-bottom:1.6rem}
 .cta-band .row{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem}
 @media (max-width:600px){.cta-band .row{display:grid}.cta-band .row .btn{justify-content:center;min-height:48px}}
+
+/* hero: brief promises line (replaces the plum strip) */
+.hero-note{font:400 .95rem/1.7 var(--f-body);color:var(--plum-2);max-width:52ch;margin-top:.1rem}
+.hero-note span{white-space:nowrap}
+
+/* shop by category: slow scrolling ribbon (pauses on hover/focus; static and swipeable with reduced motion) */
+.cat-ribbon{overflow:hidden;padding-block:.6rem 1.2rem;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cat-track{display:flex;width:max-content;animation:catscroll 42s linear infinite}
+.cat-ribbon:hover .cat-track,.cat-ribbon:focus-within .cat-track{animation-play-state:paused}
+.cat-set{display:flex}
+.cat-set .cat{width:clamp(118px,12vw,160px);margin-right:clamp(1.2rem,2.6vw,2.4rem)}
+.cat-set .cat .bub{max-width:none}
+@keyframes catscroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .cat-ribbon{overflow-x:auto;-webkit-mask:none;mask:none;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+  .cat-set[aria-hidden="true"]{display:none}
+}
+@media (max-width:600px){.cat-track{animation-duration:30s}.cat-set .cat{width:112px;margin-right:1rem}}
+
+/* our story: one centred column now that the photo is gone */
+.story{grid-template-columns:1fr;max-width:760px;margin-inline:auto;text-align:center}
+.story-col{justify-items:center}
+.story .eyebrow{justify-content:center}
+.promises{text-align:left;width:100%}
+.ig-row{justify-content:center;gap:1rem 1.6rem}
