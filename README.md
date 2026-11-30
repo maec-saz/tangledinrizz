@@ -12,3 +12,5 @@ Handmade crochet forever flowers, keepsakes and custom orders. A static site (no
 - `assets/img/` – product images (replace with real photos, same file names)
 
 Edit the WhatsApp number, prices and products in the `CONFIG` and data lists at the top of `assets/site.js`. The bag is saved in the visitor's browser, so it carries across pages.
+
+When you change `assets/site.css` or `assets/site.js`, bump the `?v=` number where the pages link to them (all four HTML files), so visitors' phones fetch the new files instead of an old saved copy.
