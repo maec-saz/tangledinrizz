@@ -309,7 +309,7 @@ function drawBouquet(){
   x.beginPath(); x.arc(cx,tie+18,14,0,Math.PI*2); x.fill(); x.stroke();
   // lights
   if(B.extras.includes("lights")){ for(let i=0;i<22;i++){ const px=cx+(r()-.5)*460, py=H*0.2+r()*H*0.4; const gl=x.createRadialGradient(px,py,0,px,py,14); gl.addColorStop(0,"rgba(255,226,150,1)"); gl.addColorStop(1,"rgba(255,226,150,0)"); x.fillStyle=gl; x.beginPath(); x.arc(px,py,14,0,Math.PI*2); x.fill(); } }
-  if(!n){ x.fillStyle="#6B5450"; x.font="italic 500 40px 'Bodoni Moda', Georgia, serif"; x.textAlign="center"; x.fillText("Add some flowers →", cx, H*0.36); }
+  if(!n){ x.fillStyle="#6B5450"; x.font="italic 600 44px 'Cormorant Garamond', Georgia, serif"; x.textAlign="center"; x.fillText("Add some flowers →", cx, H*0.36); }
 }
 function shade(hex, amt){ const n=parseInt(hex.slice(1),16); let r=(n>>16)+amt, g=((n>>8)&255)+amt, b=(n&255)+amt; r=Math.max(0,Math.min(255,r)); g=Math.max(0,Math.min(255,g)); b=Math.max(0,Math.min(255,b)); return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
 function drawLeaf(x,px,py,a,s){ x.save(); x.translate(px,py); x.rotate(a+Math.PI/2); x.beginPath(); x.moveTo(0,0); x.quadraticCurveTo(s*.6,-s*.6,0,-s*1.6); x.quadraticCurveTo(-s*.6,-s*.6,0,0); x.fillStyle="#5E8F45"; x.fill(); x.strokeStyle="#3F6B2E"; x.lineWidth=2; x.stroke(); x.restore(); }

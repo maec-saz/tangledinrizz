@@ -1,5 +1,5 @@
 /* Theme: coquette fairy-tale. Cream, blush and lilac bands, plum ink, braid gold; bows, pearls and scalloped lace edges.
-   One typeface throughout: Bodoni Moda, no style switches inside a sentence. */
+   One typeface throughout: Cormorant Garamond (lining figures), no style switches inside a sentence. */
 :root{
   --cream:#FFF8F1;     /* page ground */
   --cream-2:#F8EDE3;   /* deeper cream for cards */
@@ -19,7 +19,7 @@
   --line:rgba(74,35,80,.14);
   /* legacy names used by the scripts' inline styles */
   --on-paper:var(--plum); --on-paper-2:var(--plum-2); --on-dark-2:var(--plum-2); --wine:var(--rose-deep); --paper:var(--cream); --paper-2:var(--cream-2); --velvet:var(--plum);
-  --f-display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-display:"Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
   --f-body:var(--f-display);
   --f-mono:var(--f-display);
   --step--1:.8125rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:2.2rem; --step-4:clamp(2.5rem,5.2vw,4.2rem);
@@ -534,3 +534,30 @@ footer.site{padding-block:clamp(3rem,5vw,4.2rem) 2rem}
 }
 .fine{font-size:.82rem}
 .foot p{text-wrap:pretty}
+
+/* ---------- Cormorant Garamond tuning: one even typeface everywhere ---------- */
+/* even, same-height numbers everywhere (Cormorant defaults to old-style figures); prices also line up in columns */
+html *{font-variant-numeric:lining-nums}
+.price,.subtotal,.stepper output,.frow .lt,.frow .nm small,.builder-view .total b,.cat small,.badge,.line small,.hero-note,.cart-count,.tb-count{font-variant-numeric:lining-nums tabular-nums}
+/* Cormorant runs small and light: a touch larger and heavier so it reads as easily as before */
+body{font-size:1.16rem;font-weight:500;line-height:1.6}
+h1,h2,h3{font-weight:500;letter-spacing:-.005em}
+h2,.page-hero h1{font-size:clamp(2.7rem,5.6vw,4.5rem);line-height:1.02}
+.lede{font-size:clamp(1.2rem,1.7vw,1.38rem)}
+.eyebrow,.btn,.nav a,.chip,.tabs button,.field label,.opt-group>span,.foot h4,.badge,.cat small,.step::before,.builder-view .total span,.tabbar a,.tabbar button,.feat small{font-weight:700}
+.eyebrow{font-size:.84rem}
+.btn{font-size:.84rem}
+.btn--sm{font-size:.8rem}
+.nav a{font-size:.86rem}
+.chip,.opt{font-size:1rem}
+.cat b,.card h3,.promises b{font-weight:600}
+.card h3{font-size:1.35rem}
+.price{font-size:1.1rem;font-weight:700}
+.card p,.step p,.promises span{font-size:1rem}
+.field input,.field select,.field textarea{font-size:1.05rem}
+.hero-note{font-size:1.05rem}
+.foot a,.foot p{font-size:1.05rem}
+@media (max-width:600px){
+  .hero-cta .btn,.tabs button{font-size:.8rem}
+  .card h3{font-size:1.15rem}
+}
