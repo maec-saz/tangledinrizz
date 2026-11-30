@@ -488,19 +488,21 @@ footer.site{background:var(--plum);color:var(--cream);padding-block:3.5rem 2.5re
 .hero-note{font:400 .95rem/1.7 var(--f-body);color:var(--plum-2);max-width:52ch;margin-top:.1rem}
 .hero-note span{white-space:nowrap}
 
-/* shop by category: slow scrolling ribbon (pauses on hover/focus; static and swipeable with reduced motion) */
-.cat-ribbon{overflow:hidden;padding-block:.6rem 1.2rem;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.cat-track{display:flex;width:max-content;animation:catscroll 42s linear infinite}
-.cat-ribbon:hover .cat-track,.cat-ribbon:focus-within .cat-track{animation-play-state:paused}
+/* shop by category: slowly auto-scrolling ribbon; stops while you hover, touch, drag, scroll or tab into it (static and swipeable with reduced motion) */
+.cat-ribbon{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior-x:contain;padding-block:.6rem 1.2rem;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cat-track{display:flex;width:max-content}
+.cat-ribbon::-webkit-scrollbar{display:none}
+.cat-ribbon.dragging{cursor:grabbing;user-select:none}
+.cat-ribbon.dragging a{pointer-events:none}
+.cat-ribbon img{-webkit-user-drag:none;user-select:none}
 .cat-set{display:flex}
 .cat-set .cat{width:clamp(118px,12vw,160px);margin-right:clamp(1.2rem,2.6vw,2.4rem)}
 .cat-set .cat .bub{max-width:none}
-@keyframes catscroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){
   .cat-ribbon{overflow-x:auto;-webkit-mask:none;mask:none;padding-inline:max(16px,env(safe-area-inset-left,0px))}
   .cat-set[aria-hidden="true"]{display:none}
 }
-@media (max-width:600px){.cat-track{animation-duration:30s}.cat-set .cat{width:112px;margin-right:1rem}}
+@media (max-width:600px){.cat-set .cat{width:112px;margin-right:1rem}}
 
 /* our story: one centred column now that the photo is gone */
 .story{grid-template-columns:1fr;max-width:760px;margin-inline:auto;text-align:center}
