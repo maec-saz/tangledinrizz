@@ -508,3 +508,6 @@ footer.site{background:var(--plum);color:var(--cream);padding-block:3.5rem 2.5re
 .story .eyebrow{justify-content:center}
 .promises{text-align:left;width:100%}
 .ig-row{justify-content:center;gap:1rem 1.6rem}
+
+/* hero ends after the promises line now that the featured row is merged into Shop by category */
+.hero .wrap{padding-bottom:clamp(3.6rem,6vw,5rem)}
