@@ -148,13 +148,25 @@ document.addEventListener("click", e=>{
   const inc = e.target.closest("[data-inc]"); if(inc){ cart[+inc.dataset.inc].qty++; saveCart(); return; }
   const dec = e.target.closest("[data-dec]"); if(dec){ const i=+dec.dataset.dec; cart[i].qty--; if(cart[i].qty<=0) cart.splice(i,1); saveCart(); }
 });
-function openCart(){ $("#drawer").hidden=false; $("#scrim").hidden=false; $("#closeCart").focus(); }
-function closeCart(){ $("#drawer").hidden=true; $("#scrim").hidden=true; }
+/* dialogs: keep keyboard focus inside while open, return it to the opener on close */
+let lastFocus=null;
+function trapFocus(box){
+  box.addEventListener("keydown", e=>{
+    if(e.key!=="Tab") return;
+    const f=[...box.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);
+    if(!f.length) return; const first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  });
+}
+trapFocus($("#drawer")); trapFocus($("#sheet"));
+function openCart(){ lastFocus=document.activeElement; $("#drawer").hidden=false; $("#scrim").hidden=false; $("#closeCart").focus(); }
+function closeCart(){ if($("#drawer").hidden) return; $("#drawer").hidden=true; $("#scrim").hidden=true; if(lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
 $("#cartBtn").addEventListener("click", openCart);
 $("#tabCart").addEventListener("click", openCart);
 $("#closeCart").addEventListener("click", closeCart);
 $("#scrim").addEventListener("click", closeCart);
-document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeCart(); $("#sheet").hidden=true; } });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if(!$("#sheet").hidden) closeSheet(); else closeCart(); } });
 $("#checkout").addEventListener("click", ()=>{
   const sub = cart.reduce((a,l)=>a+lineInfo(l).price*l.qty,0);
   const lines = cart.map(l=>{ const it=lineInfo(l); return `• ${it.name}${it.detail?" ("+it.detail+")":""} × ${l.qty} = ${inr(it.price*l.qty)}`; });
@@ -167,12 +179,15 @@ renderCart();
 const waUrl = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 $("#waLink").href = waUrl("Hi Tangled in Rizz!"); $("#waLink").target="_blank"; $("#waLink").rel="noopener";
 $("#waNumberText").textContent = CONFIG.whatsappDisplay;
+let sheetReturn=null;
 function showSheet(text){
+  sheetReturn = $("#drawer").hidden ? document.activeElement : null;
   $("#sheetText").textContent = text; $("#sheetOpen").href = waUrl(text);
   $("#sheet").hidden=false; $("#sheetOpen").focus();
 }
-$("#sheetClose").addEventListener("click", ()=>$("#sheet").hidden=true);
-$("#sheet").addEventListener("click", e=>{ if(e.target.id==="sheet") $("#sheet").hidden=true; });
+function closeSheet(){ $("#sheet").hidden=true; const t = sheetReturn && document.contains(sheetReturn) ? sheetReturn : lastFocus; if(t && document.contains(t)) t.focus(); }
+$("#sheetClose").addEventListener("click", closeSheet);
+$("#sheet").addEventListener("click", e=>{ if(e.target.id==="sheet") closeSheet(); });
 $("#sheetCopy").addEventListener("click", ()=>{
   const text=$("#sheetText").textContent;
   const sel=()=>{ const r=document.createRange(); r.selectNodeContents($("#sheetText")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected: press Ctrl/Cmd + C"); };
@@ -192,11 +207,14 @@ $("#customForm").addEventListener("submit", e=>{
   e.preventDefault();
   const f = e.target, v = n => f.elements[n].value.trim();
   const missing = ["name","phone"].filter(n=>!v(n));
-  if(missing.length){ f.elements[missing[0]].focus(); toast("Add your name and WhatsApp number so we can reply."); return; }
+  ["name","phone"].forEach(n=>{ const bad=missing.includes(n); f.elements[n].closest(".field").classList.toggle("invalid", bad); f.elements[n].setAttribute("aria-invalid", bad); });
+  if(missing.length){ f.elements[missing[0]].focus(); return; }
   const msg = `Hi Tangled in Rizz! Custom order request:\n\nName: ${v("name")}\nWhatsApp: ${v("phone")}\nMake: ${v("type")} × ${v("qty")||1}\nNeeded by: ${v("date")||"Flexible"}\nBudget: ${v("budget")}\nColours: ${v("colours")||"Open to suggestions"}\n\nIdea: ${v("idea")||"-"}${f.elements.ref.files[0]?"\n\n(I'll attach a reference photo.)":""}`;
   showSheet(msg);
 });
 }
+
+["cName","cPhone"].forEach(id=>{ const el=$("#"+id); if(el) el.addEventListener("input", ()=>{ if(el.value.trim()){ el.closest(".field").classList.remove("invalid"); el.removeAttribute("aria-invalid"); } }); });
 
 /* ============ bouquet builder ============ */
 const B = store.get("tir-bouquet", null) || {counts:{rose:3,sunflower:2,daisy:3,tulip:0,lavender:2,babys:3}, wrap:"ivory", ribbon:"gold", extras:["note"]};

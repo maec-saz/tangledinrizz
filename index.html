@@ -80,7 +80,7 @@
   </div>
 </section>
 
-<section class="band band--ink scallop" style="--next:var(--plum)" id="story" aria-labelledby="story-h">
+<section class="band band--ink scallop" style="--next:var(--lilac)" id="story" aria-labelledby="story-h">
   <div class="wrap">
     <div class="story">
       <img data-reveal="clip" src="assets/img/rose-keychain.jpg" alt="Hand holding a deep red crochet rose keychain against palm leaves" style="border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%">
@@ -99,16 +99,29 @@
       </div>
     </div>
     <div class="mosaic" data-reveal aria-label="From our Instagram">
-      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/bouquet.jpg" alt="Forever bouquet against a brick wall" loading="lazy"></a>
-      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/burgundy-set.jpg" alt="Wine phone cover, pouch and cherry keychain" loading="lazy"></a>
-      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/nursery.jpg" alt="Crochet nursery mobile, baby sweater and booties" loading="lazy"></a>
-      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/bag-bookmarks.jpg" alt="Granny-square bag with crochet bookmarks" loading="lazy"></a>
-      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/bouquet-pastel.jpg" alt="Tulip, sunflower and daisy crochet bouquet" loading="lazy"></a>
-      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/tote-hat.jpg" alt="Granny-square tote and bucket hat" loading="lazy"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/bouquet.jpg" alt="Forever bouquet against a brick wall" loading="lazy" width="400" height="400"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/burgundy-set.jpg" alt="Wine phone cover, pouch and cherry keychain" loading="lazy" width="400" height="400"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/nursery.jpg" alt="Crochet nursery mobile, baby sweater and booties" loading="lazy" width="400" height="400"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/bag-bookmarks.jpg" alt="Granny-square bag with crochet bookmarks" loading="lazy" width="400" height="400"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/bouquet-pastel.jpg" alt="Tulip, sunflower and daisy crochet bouquet" loading="lazy" width="400" height="400"></a>
+      <a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener"><img src="assets/img/tote-hat.jpg" alt="Granny-square tote and bucket hat" loading="lazy" width="400" height="400"></a>
     </div>
     <div class="ig-row">
       <span class="mono" style="letter-spacing:.08em;color:var(--on-paper-2)">@tangledinrizz on Instagram</span>
       <a class="btn btn--line btn--sm" href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener">Follow along ↗</a>
+    </div>
+  </div>
+</section>
+<section class="band band--velvet cta-band" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div class="section-head centered" data-reveal>
+      <span class="eyebrow">Made for you</span>
+      <h2 id="cta-h">Have something in mind? <em>We'll crochet it.</em></h2>
+      <p class="lede">Send us your idea, colours or a photo. We reply on WhatsApp within 24 hours with a sketch and a price.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn--wine" href="custom.html">Design your bouquet</a>
+      <a class="btn btn--line" href="custom.html?tab=req">Request a custom piece</a>
     </div>
   </div>
 </section>
@@ -140,8 +153,8 @@
 
 <!-- Cart drawer -->
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" hidden aria-label="Your bag">
-  <header><h3>Your bag</h3><button class="x" id="closeCart" type="button">Close</button></header>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <header><h3 id="drawerTitle">Your bag</h3><button class="x" id="closeCart" type="button">Close</button></header>
   <div class="drawer-items" id="cartItems"></div>
   <footer>
     <div class="subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div>
@@ -163,7 +176,7 @@
     </div>
   </div>
 </div>
-<div class="toast" id="toast" hidden></div><div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/site.js"></script>
 </body>

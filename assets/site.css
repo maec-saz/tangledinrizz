@@ -8,7 +8,7 @@
   --lilac:#F1E8F6;     /* lilac band */
   --lilac-2:#E4D5EF;
   --rose:#E48DA6;      /* bow pink */
-  --rose-deep:#B9607C;
+  --rose-deep:#9A4664;
   --plum:#4A2350;      /* ink */
   --plum-2:rgba(74,35,80,.72);
   --plum-soft:#7A4389;
@@ -459,3 +459,27 @@ footer.site{background:var(--plum);color:var(--cream);padding-block:3.5rem 2.5re
   .featured{grid-auto-columns:64%;gap:.8rem;padding-bottom:3rem}
   .feat b{font-size:1.05rem}
 }
+
+/* ---------- UX pass (ui-ux-pro-max): readable sizes, 24px+ targets, closing CTA ---------- */
+/* nothing below 12px */
+.nav a{font-size:.78rem;padding-block:.7rem}
+.trust li,.feat small,.cat small,.badge,.btn--sm,.tabs button,.builder-view .total span,.opt-group>span,.foot h4,.field label,.step::before,.hero-facts span,.way .num,.way .go,.fine{font-size:max(.75rem,1em)}
+.feat small,.cat small,.badge,.btn--sm,.tabs button,.builder-view .total span,.opt-group>span,.foot h4,.field label{font-size:.75rem}
+.trust li{font-size:.78rem}
+.foot a{display:inline-block;padding-block:.3rem}
+.note a{display:inline-block;padding-block:.25rem}
+@media (max-width:900px){.tabbar a,.tabbar button{font-size:.75rem}}
+@media (max-width:600px){
+  .trust li{font-size:.75rem;letter-spacing:.06em}
+  .hero-cta .btn{font-size:.75rem}
+  .tabs button{font-size:.75rem;letter-spacing:.04em}
+}
+/* inline form errors */
+.field .err{display:none;font-size:.82rem;color:#A3243F;margin-top:.1rem}
+.field.invalid .err{display:block}
+.field.invalid input{border-color:#A3243F;box-shadow:0 0 0 3px rgba(163,36,63,.12)}
+/* closing call to action on the home page */
+.cta-band{text-align:center}
+.cta-band .section-head{margin-bottom:1.6rem}
+.cta-band .row{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem}
+@media (max-width:600px){.cta-band .row{display:grid}.cta-band .row .btn{justify-content:center;min-height:48px}}

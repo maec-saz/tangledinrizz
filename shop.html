@@ -96,8 +96,8 @@
 
 <!-- Cart drawer -->
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" hidden aria-label="Your bag">
-  <header><h3>Your bag</h3><button class="x" id="closeCart" type="button">Close</button></header>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <header><h3 id="drawerTitle">Your bag</h3><button class="x" id="closeCart" type="button">Close</button></header>
   <div class="drawer-items" id="cartItems"></div>
   <footer>
     <div class="subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div>
@@ -119,7 +119,7 @@
     </div>
   </div>
 </div>
-<div class="toast" id="toast" hidden></div><div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/site.js"></script>
 </body>

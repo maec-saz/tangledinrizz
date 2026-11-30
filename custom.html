@@ -91,8 +91,8 @@
         </div>
       </div>
       <form class="custom" id="customForm" novalidate>
-        <div class="field"><label for="cName">Your name</label><input id="cName" name="name" required autocomplete="name"></div>
-        <div class="field"><label for="cPhone">WhatsApp number</label><input id="cPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91"></div>
+        <div class="field"><label for="cName">Your name</label><input aria-describedby="cNameErr" id="cName" name="name" required autocomplete="name"><small class="err" id="cNameErr">Please add your name.</small></div>
+        <div class="field"><label for="cPhone">WhatsApp number</label><input aria-describedby="cPhoneErr" id="cPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91"><small class="err" id="cPhoneErr">Please add a WhatsApp number so we can reply.</small></div>
         <div class="field"><label for="cType">What should we make?</label>
           <select id="cType" name="type">
             <option>Bouquet</option><option>Keychain or bag charm</option><option>Phone cover or pouch</option><option>Bag or tote</option><option>Baby or nursery set</option><option>Portrait or pet doll</option><option>Wedding or event favours</option><option>Corporate gifting</option><option>Something else</option>
@@ -141,8 +141,8 @@
 
 <!-- Cart drawer -->
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" hidden aria-label="Your bag">
-  <header><h3>Your bag</h3><button class="x" id="closeCart" type="button">Close</button></header>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <header><h3 id="drawerTitle">Your bag</h3><button class="x" id="closeCart" type="button">Close</button></header>
   <div class="drawer-items" id="cartItems"></div>
   <footer>
     <div class="subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div>
@@ -164,7 +164,7 @@
     </div>
   </div>
 </div>
-<div class="toast" id="toast" hidden></div><div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/site.js"></script>
 </body>
