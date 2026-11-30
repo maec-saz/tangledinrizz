@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop · Tangled in Rizz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Shop handmade crochet bouquets, keychains, covers, bags and bookmarks. Shipped across India.">
+<link rel="icon" href="assets/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#FCE7EC">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion');setTimeout(function(){if(!document.documentElement.dataset.ready)document.documentElement.classList.remove('motion')},3000)}</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="shop">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Tangled in Rizz, home">
+      <img src="assets/brand/logo.webp" alt="" width="50" height="50">
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="shop.html">Shop</a>
+      <a href="custom.html">Custom orders</a>
+      <a href="index.html#story">Our story</a>
+      <a href="research.html">Brand &amp; research</a>
+    </nav>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="cart-btn" id="cartBtn" aria-label="Open bag">Bag <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="page-hero scallop" style="--next:var(--cream)" aria-labelledby="shop-h">
+  <div class="wrap section-head centered">
+    <span class="eyebrow">The shop</span>
+    <h1 id="shop-h">Small things, <em>made slowly.</em></h1>
+    <p class="lede">Every piece is crocheted by hand after you order, so no two are exactly alike. Most ship within 5–7 days.</p>
+  </div>
+</section>
+
+<section class="band band--paper scallop" style="--next:var(--blush)" id="shop" aria-label="Products">
+  <div class="wrap">
+        <div class="filters" role="group" aria-label="Filter products" id="filters"></div>
+    <div class="grid" id="productGrid"></div>
+    <p class="note">Need it in a different colour or size? Every product can be customised. <a href="custom.html?tab=req">Ask us</a>.</p>
+  </div>
+</section>
+
+<section class="band band--ink scallop" style="--next:var(--plum)" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <div class="section-head" style="margin:0">
+      <span class="eyebrow">Questions</span>
+      <h2 id="faq-h">Good to <em>know.</em></h2>
+    </div>
+    <div>
+      <details open><summary>How long do crochet flowers last?</summary><p>For years. They don't need water or sunlight. Keep them away from damp, and dust them now and then with a soft brush or a hair dryer on the cool setting.</p></details>
+      <details><summary>How long does an order take?</summary><p>Ready designs ship in 5–7 days. Custom pieces take 7–21 days depending on size; we confirm the exact date with your quote. Rush orders are possible, so just ask.</p></details>
+      <details><summary>Do you ship across India?</summary><p>Yes, to every serviceable PIN code, with tracking. Delivery usually takes 3–6 days after dispatch.</p></details>
+      <details><summary>How do I pay?</summary><p>Checkout happens on WhatsApp: you send your bag, we confirm stock and shipping, and you pay by UPI or bank transfer. Custom orders need a 50% advance.</p></details>
+      <details><summary>Can I wash my crochet piece?</summary><p>Hand-wash gently in cold water with mild soap, press out the water in a towel and dry flat in the shade. Don't wash bouquets with wired stems; spot-clean those.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="index.html" aria-label="Tangled in Rizz, home">
+          <img src="assets/brand/logo.webp" alt="" width="96" height="96" loading="lazy">
+        </a>
+        <p>Handmade crochet forever flowers and keepsakes. Made in India, one loop at a time.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="shop.html?cat=Bouquets">Bouquets</a></li><li><a href="shop.html?cat=Keychains">Keychains &amp; charms</a></li><li><a href="shop.html?cat=Bags">Bags</a></li><li><a href="shop.html?cat=Covers%20%26%20Pouches">Covers &amp; pouches</a></li></ul></div>
+      <div><h4>Custom</h4><ul><li><a href="custom.html">Bouquet builder</a></li><li><a href="custom.html?tab=req">Custom request</a></li><li><a href="shop.html#faq">FAQ</a></li></ul></div>
+      <div><h4>Say hello</h4><ul><li><a href="https://www.instagram.com/tangledinrizz/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="#" id="waLink">WhatsApp</a></li><li><a href="research.html">Brand &amp; research</a></li></ul></div>
+    </div>
+    <div class="fine"><span>© <span id="yr">2026</span> Tangled in Rizz</span><span>Prices in ₹ INR, inclusive of GST</span></div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Quick links">
+  <a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8.5a.5.5 0 0 1-.5.5H15v-5h-6v5H4.5a.5.5 0 0 1-.5-.5z"/></svg>Home</a>
+  <a href="shop.html" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 14c-3.3 0-5.5-2-5.5-4.7 0-2 1.4-3.3 3.3-3.3 1.3 0 2.2.7 2.2 2"/><path d="M12 8c0-1.3.9-2 2.2-2 1.9 0 3.3 1.3 3.3 3.3C17.5 12 15.3 14 12 14"/><path d="M12 14v7M12 18c-2 0-3.3-1.3-4-2.7M12 17c2 0 3.3-1.3 4-2.7"/></svg>Shop</a>
+  <a href="custom.html" data-tab="custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 20l3-.7L18 8.3 15.7 6 4.7 17z"/><path d="M14 7.5l2.3 2.3"/></svg>Custom</a>
+  <button type="button" id="tabCart" aria-label="Open bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Bag<span class="tb-count" id="tabCount" hidden>0</span></button>
+</nav>
+
+<!-- Cart drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <header><h3 id="drawerTitle">Your bag</h3><button class="x" id="closeCart" type="button">Close</button></header>
+  <div class="drawer-items" id="cartItems"></div>
+  <footer>
+    <div class="subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+    <small style="color:var(--on-paper-2);margin-bottom:.8rem">Shipping is confirmed on WhatsApp. Free above ₹1,999.</small>
+    <button class="btn btn--wine" id="checkout" type="button" style="justify-content:center">Checkout on WhatsApp</button>
+  </footer>
+</aside>
+
+<!-- WhatsApp hand-off sheet -->
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-card">
+    <h3 id="sheetTitle">Your message is ready</h3>
+    <p class="small">Open WhatsApp to send it, or copy it and send to <b class="mono" id="waNumberText"></b>.</p>
+    <pre id="sheetText"></pre>
+    <div class="row">
+      <a class="btn btn--wine" id="sheetOpen" target="_blank" rel="noopener" href="#">Open WhatsApp ↗</a>
+      <button class="btn btn--line" id="sheetCopy" type="button">Copy message</button>
+      <button class="btn btn--line" id="sheetClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

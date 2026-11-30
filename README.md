@@ -1,10 +1,14 @@
 # Tangled in Rizz website
 
-Handmade crochet forever flowers, DIY kits & yarn, online classes and custom orders.
+Handmade crochet forever flowers, keepsakes and custom orders. A static site (no build step), served by GitHub Pages.
 
-- `index.html` – the website (shop, kits, classes, bouquet builder, custom orders, 3D hero)
-- `research.html` – logo, colours, type and competitor research
-- `assets/brand/` – logo files (SVG)
-- `assets/img/` – product images (AI-generated placeholders; replace with real photos, same file names)
+- `index.html` – home: hero, category bubbles, our story and Instagram
+- `shop.html` – all products with category filters, plus the FAQ (`shop.html?cat=Bouquets` opens a category)
+- `custom.html` – how custom orders work, the bouquet builder and the custom request form (`custom.html?tab=req` opens the form)
+- `research.html` – brand book: logo, colours, type and competitor research
+- `assets/site.css` – shared styles for all three pages
+- `assets/site.js` – shared script: product data, bag, WhatsApp hand-off, builder, form, motion
+- `assets/brand/` – logo (`logo.png` master, `logo.webp` used on the site), favicon and home-screen icon
+- `assets/img/` – product images (replace with real photos, same file names)
 
-Edit the WhatsApp number and prices in the `CONFIG` and data lists near the bottom of `index.html`.
+Edit the WhatsApp number, prices and products in the `CONFIG` and data lists at the top of `assets/site.js`. The bag is saved in the visitor's browser, so it carries across pages.
