@@ -511,3 +511,26 @@ footer.site{background:var(--plum);color:var(--cream);padding-block:3.5rem 2.5re
 
 /* hero ends after the promises line now that the featured row is merged into Shop by category */
 .hero .wrap{padding-bottom:clamp(3.6rem,6vw,5rem)}
+
+/* footer: balanced columns on desktop, centred and compact on phones */
+footer.site{padding-block:clamp(3rem,5vw,4.2rem) 2rem}
+.foot{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:clamp(1.6rem,4vw,3.5rem);align-items:start}
+.foot > div:first-child{display:grid;gap:1rem;justify-items:start}
+.foot > div:first-child p{margin-top:0;max-width:30ch}
+.foot .brand img{width:84px;height:84px;border-radius:50%}
+.foot h4{margin:0 0 .8rem}
+.foot ul{gap:.1rem}
+.foot a{padding-block:.35rem}
+.fine{margin-top:2.6rem;align-items:center}
+@media (max-width:900px){.foot{grid-template-columns:repeat(3,minmax(0,1fr))}.foot > div:first-child{grid-column:1/-1}}
+@media (max-width:600px){
+  .foot{grid-template-columns:1fr 1fr;gap:2rem 1rem;text-align:center}
+  .foot > div:first-child{justify-items:center}
+  .foot > div:first-child p{max-width:32ch}
+  .foot h4{margin-bottom:.5rem}
+  .foot > div:last-child{grid-column:1/-1}
+  .foot > div:last-child ul{display:flex;justify-content:center;flex-wrap:wrap;gap:0 1.4rem}
+  .fine{flex-direction:column;align-items:center;gap:.4rem;text-align:center;margin-top:2rem}
+}
+.fine{font-size:.82rem}
+.foot p{text-wrap:pretty}
