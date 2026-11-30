@@ -92,11 +92,43 @@ renderFilters(); renderProducts();
   const cats=[...new Set(PRODUCTS.map(p=>p.cat))];
   host.insertAdjacentHTML("afterbegin", cats.map(c=>{ const from=Math.min(...PRODUCTS.filter(p=>p.cat===c).map(p=>p.price)); const im=IMG[c]||[PRODUCTS.find(p=>p.cat===c).img,"50% 50%"];
     return `<a class="cat" href="shop.html?cat=${encodeURIComponent(c)}"><span class="bub"><img src="assets/img/${im[0]}" alt="" loading="lazy" style="object-position:${im[1]}"></span><b>${c}</b><small>From ${inr(from)}</small></a>`; }).join(""));
-  // scrolling ribbon: a second, hidden copy of the items makes the loop seamless
-  const clone=document.createElement("div"); clone.className="cat-set"; clone.setAttribute("aria-hidden","true"); clone.inert=true;
+  // scrolling ribbon: a second copy of the items (hidden from screen readers and Tab) makes the loop seamless
+  const clone=document.createElement("div"); clone.className="cat-set"; clone.setAttribute("aria-hidden","true");
   clone.innerHTML=host.innerHTML; clone.querySelectorAll("a").forEach(a=>a.tabIndex=-1);
   const first=document.createElement("div"); first.className="cat-set"; while(host.firstChild) first.appendChild(host.firstChild);
   host.append(first, clone);
+
+  // auto-scroll gently; stop while the visitor hovers, touches, drags, scrolls or tabs in; resume after they let go
+  const rib=host.parentElement; if(!rib) return;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let paused=false, resumeT=0, pos=0, last=0, visible=true, drag=null, moved=false;
+  const half=()=>first.getBoundingClientRect().width;
+  const pause=()=>{ paused=true; clearTimeout(resumeT); };
+  const resume=(ms)=>{ clearTimeout(resumeT); resumeT=setTimeout(()=>{ paused=false; pos=rib.scrollLeft; }, ms); };
+  const wrap=()=>{ if(reduce) return; const h=half(); if(h<=0) return; if(rib.scrollLeft>=h) rib.scrollLeft-=h; else if(rib.scrollLeft<=0 && paused) rib.scrollLeft+=h; };
+  rib.addEventListener("pointerenter", e=>{ if(e.pointerType==="mouse") pause(); });
+  rib.addEventListener("pointerleave", e=>{ if(e.pointerType==="mouse" && !drag) resume(600); });
+  rib.addEventListener("touchstart", pause, {passive:true});
+  rib.addEventListener("touchend", ()=>resume(2500), {passive:true});
+  rib.addEventListener("wheel", ()=>{ pause(); resume(2500); }, {passive:true});
+  rib.addEventListener("focusin", pause);
+  rib.addEventListener("focusout", ()=>resume(1500));
+  rib.addEventListener("scroll", ()=>{ if(paused){ wrap(); pos=rib.scrollLeft; } }, {passive:true});
+  // mouse drag (touch screens already swipe natively)
+  rib.addEventListener("pointerdown", e=>{ if(e.pointerType!=="mouse" || e.button!==0) return; pause(); drag={x:e.clientX, s:rib.scrollLeft}; moved=false; });
+  addEventListener("pointermove", e=>{ if(!drag) return; const dx=e.clientX-drag.x; if(Math.abs(dx)>4){ moved=true; rib.classList.add("dragging"); } rib.scrollLeft=drag.s-dx; });
+  addEventListener("pointerup", e=>{ if(!drag) return; drag=null; rib.classList.remove("dragging"); if(!rib.matches(":hover")) resume(1500); });
+  rib.addEventListener("click", e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } }, true);
+  rib.addEventListener("dragstart", e=>e.preventDefault());
+  if(reduce) return;
+  if("IntersectionObserver" in window) new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(rib);
+  const speed=matchMedia("(max-width: 600px)").matches ? 26 : 34; // px per second
+  function tick(t){
+    const dt=last ? Math.min(t-last,64)/1000 : 0; last=t;
+    if(!paused && visible && !document.hidden){ pos+=speed*dt; const h=half(); if(h>0 && pos>=h) pos-=h; rib.scrollLeft=pos; }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 })();
 
 /* ============ custom: builder / request tabs ============ */
